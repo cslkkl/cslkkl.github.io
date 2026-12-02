@@ -741,3 +741,52 @@ h1, h2, h3, .play__copy > p, .head p { text-wrap: balance; }
   height: 1px;
   background: rgba(184, 188, 194, 0.6);
 }
+
+/* ================= 商业设计作品集入口（2026-12） ================= */
+.designentry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 26px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: #0b0c0d;
+  color: #f0ede6;
+  box-shadow: var(--up-md);
+  transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+.designentry:hover { transform: translateY(-2px); }
+.designentry:hover .designentry__go { background: #e0472f; border-color: #e0472f; color: #fff; }
+.designentry span:first-child { display: grid; gap: 6px; min-width: 0; }
+.designentry small {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #e0472f;
+}
+.designentry b {
+  font-size: clamp(15px, 1.8vw, 20px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.designentry i {
+  font-style: normal;
+  font-size: 12.5px;
+  color: #a9a7a2;
+  line-height: 1.6;
+}
+.designentry__go {
+  flex: none;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  padding: 10px 18px;
+  border: 1px solid #2a2c30;
+  border-radius: 8px;
+  color: #f0ede6;
+  white-space: nowrap;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+@media (max-width: 640px) {
+  .designentry { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; }
+  .designentry__go { width: 100%; text-align: center; }
+}
