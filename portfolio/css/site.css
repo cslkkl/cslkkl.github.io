@@ -975,6 +975,7 @@ section { position: relative; }
   border-radius: var(--r);
   transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
+.sheet__link[hidden] { display: none; }
 .sheet__link:hover {
   background: var(--bone);
   border-color: var(--bone);
