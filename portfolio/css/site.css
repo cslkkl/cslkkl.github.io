@@ -208,8 +208,8 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
   margin: 0 auto;
   padding: 132px var(--pad) 76px;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(24px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(20px, 3.4vw, 52px);
   align-items: center;
   min-height: 100dvh;
 }
@@ -261,7 +261,7 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 @keyframes sweep { to { transform: scaleX(1); } }
 
 .hero__sub {
-  max-width: 34ch;
+  max-width: 42ch;
   color: var(--bone-dim);
   font-size: clamp(15px, 1.3vw, 18px);
   line-height: 1.75;
@@ -305,7 +305,7 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 /* 首屏叠卡 */
 .hero__stack {
   position: relative;
-  height: min(66vh, 560px);
+  height: min(72vh, 620px);
   perspective: 1400px;
 }
 .stack__card {
@@ -324,23 +324,23 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
   object-fit: cover;
 }
 .stack__card--1 {
-  width: 62%;
-  left: 0;
-  top: 2%;
+  width: 60%;
+  left: 2%;
+  top: 4%;
   aspect-ratio: 3 / 2;
   z-index: 3;
 }
 .stack__card--2 {
-  width: 34%;
-  right: 2%;
-  top: 26%;
+  width: 33%;
+  right: 1%;
+  top: 20%;
   aspect-ratio: 9 / 16;
   z-index: 4;
 }
 .stack__card--3 {
-  width: 48%;
-  left: 14%;
-  bottom: 2%;
+  width: 46%;
+  left: 16%;
+  bottom: 4%;
   aspect-ratio: 4 / 3;
   z-index: 2;
 }
@@ -788,8 +788,7 @@ section { position: relative; }
   overflow: hidden;
 }
 .sheet::backdrop { background: rgba(5, 6, 7, 0.9); }
-.sheet[open] { animation: sheetIn 0.45s var(--ease); }
-@keyframes sheetIn { from { opacity: 0; transform: translateY(14px); } }
+.sheet[open] { animation: sheetIn 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 
 .sheet__bar {
   height: 64px;
@@ -869,9 +868,8 @@ section { position: relative; }
   border-radius: var(--r);
   background: var(--ink3);
   box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9);
-  animation: shotIn 0.4s var(--ease);
+  animation: shotIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@keyframes shotIn { from { opacity: 0; } }
 
 .media__dots {
   flex: none;
@@ -1061,4 +1059,270 @@ section { position: relative; }
   letter-spacing: 0.08em;
   color: var(--muted);
   margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   动效层 · 2026-12-04
+   原则：只动 transform / opacity / filter；尊重 prefers-reduced-motion
+   ========================================================================== */
+
+/* 环境光：两块极淡的径向光，缓慢漂移，让深色底不"死" ---------------- */
+.aura {
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vw 42vw at 18% 12%, rgba(224, 71, 47, 0.13), transparent 62%),
+    radial-gradient(38vw 38vw at 84% 58%, rgba(96, 118, 255, 0.07), transparent 64%),
+    radial-gradient(30vw 30vw at 50% 96%, rgba(224, 71, 47, 0.06), transparent 60%);
+  filter: blur(38px);
+  animation: auraDrift 30s ease-in-out infinite alternate;
+}
+@keyframes auraDrift {
+  from { translate: 0 0; }
+  to   { translate: 2.2% -1.8%; }
+}
+
+
+/* 卡片：悬停整体抬升 + 图片慢推 + 扫光掠过 ------------------------- */
+.card {
+  transition: translate 0.6s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover { translate: 0 -5px; }
+}
+
+.card__frame::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.16) 47%,
+    rgba(255, 255, 255, 0.03) 55%,
+    transparent 63%
+  );
+  transform: translateX(-58%);
+}
+@media (hover: hover) {
+  .card:hover .card__frame::before {
+    opacity: 1;
+    transform: translateX(58%);
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+  }
+}
+
+.card__frame img {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s;
+}
+@media (hover: hover) {
+  .card:hover .card__frame img { transform: scale(1.06); }
+}
+
+/* 入场：从模糊里浮起，比单纯位移更有质感 --------------------------- */
+.card {
+  animation: cardIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+
+/* 电话块：主联系方式，做成整块可点的"岛" --------------------------- */
+.phone {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  margin-bottom: 26px;
+  border-radius: var(--r);
+  border: 1px solid var(--line2);
+  background: linear-gradient(180deg, rgba(240, 237, 230, 0.045), rgba(240, 237, 230, 0.012));
+  transition: border-color 0.4s, background 0.4s, translate 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .phone:hover {
+    border-color: rgba(224, 71, 47, 0.55);
+    background: linear-gradient(180deg, rgba(224, 71, 47, 0.10), rgba(224, 71, 47, 0.02));
+    translate: 0 -3px;
+  }
+}
+.phone__num {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(24px, 2.6vw, 34px);
+  letter-spacing: 0.03em;
+  color: var(--bone);
+  line-height: 1.1;
+}
+.phone__hint {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+/* 按钮内嵌圆形箭头（button-in-button） ----------------------------- */
+.btn--call { gap: 14px; padding-right: 12px; }
+.btn__ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 13px;
+  transition: transform 0.45s var(--ease), background 0.3s;
+}
+.btn--call:hover .btn__ico {
+  transform: translate(2px, -2px) scale(1.06);
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* 章节标题：从遮罩里抬起 ------------------------------------------- */
+.sec__head h2 {
+  clip-path: inset(0 0 105% 0);
+  animation: none;
+}
+.sec__head.in h2 {
+  animation: titleRise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes titleRise {
+  from { clip-path: inset(0 0 105% 0); translate: 0 8px; }
+  to   { clip-path: inset(0 0 -12% 0); translate: 0 0; }
+}
+
+/* 减弱动效 --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .aura,
+  .card {
+    animation: none !important;
+  }
+  .sec__head h2 { clip-path: none; }
+  .card { opacity: 1; transform: none; filter: none; }
+}
+/* 导航里的署名（右上角已经是电话，署名放左侧标记旁） */
+.nav__who {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+.nav__who i {
+  font-style: normal;
+  color: var(--accent);
+  margin-left: 6px;
+}
+@media (max-width: 900px) {
+  .nav__who { display: none; }
+}
+/* ==========================================================================
+   动效层（交互驱动，不是循环播放）
+   ========================================================================== */
+
+/* 卡片：跟随光标的高光 + 轻微 3D 倾斜 ------------------------------- */
+.card__frame {
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease);
+}
+.card__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 62%
+  );
+  transition: opacity 0.45s;
+}
+@media (hover: hover) {
+  .card:hover .card__spot { opacity: 1; }
+}
+
+/* 按钮：磁吸位移 + 内圈箭头联动 ------------------------------------- */
+.btn {
+  position: relative;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* 筛选 chip：选中时有一个短促的"落定" --------------------------------- */
+.chip {
+  transition: color 0.28s, border-color 0.28s, background 0.28s, transform 0.28s var(--ease);
+}
+.chip:active { transform: scale(0.97); }
+.chip.is-on { animation: chipSettle 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes chipSettle {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+
+/* 抽屉打开：从下方带模糊升起 ----------------------------------------- */
+@keyframes sheetIn {
+  from { opacity: 0; transform: translateY(26px) scale(0.99); }
+  to   { opacity: 1; transform: none; }
+}
+dialog.sheet::backdrop {
+  animation: sheetVeil 0.45s ease-out;
+}
+@keyframes sheetVeil {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 详情里的成品图切换：交叉淡入 --------------------------------------- */
+@keyframes shotIn {
+  from { opacity: 0; transform: scale(0.985); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* 减弱动效 ----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .card__frame, .btn, .chip { transition: none !important; }
+  .chip.is-on { animation: none !important; }
+  dialog.sheet[open], .media__stage img { animation: none !important; }
+}
+/* 首屏小注：补充联系方式说明，不再空落 ----------------------------- */
+.hero__note {
+  margin-top: 18px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.hero__note::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 9px;
+  vertical-align: 1px;
+}
+
+/* 联系区：电话做成本页最强的一块 ----------------------------------- */
+.contact__r .phone {
+  padding: 22px 24px;
+}
+@media (min-width: 901px) {
+  .contact__r .phone__num { font-size: clamp(28px, 3vw, 40px); }
 }
