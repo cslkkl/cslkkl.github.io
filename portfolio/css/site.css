@@ -494,12 +494,13 @@ section { position: relative; }
   filter: saturate(0.92) contrast(1.02);
 }
 /* 极端比例的成品图（长条展板 / 手机整页）改成完整显示，不裁切 */
+.card__frame.is-fit { aspect-ratio: 4 / 3; }
 .card__frame.is-fit img {
   object-fit: contain;
   padding: 3%;
 }
-/* 竖版成品图（海报 / 竖屏封面）用 4:5 卡框，横版裁切会把画面切没 */
-.card__frame.is-tall { aspect-ratio: 4 / 5; }
+/* 竖版成品图（海报 / 竖屏封面）用 3:4 卡框；比例越窄的图框越窄，避免左右留大片空白 */
+.card__frame.is-tall { aspect-ratio: 3 / 4; }
 .card:hover .card__frame img,
 .card:focus-visible .card__frame img {
   transform: scale(1.045);
@@ -1187,16 +1188,15 @@ section { position: relative; }
 }
 
 /* 章节标题：从遮罩里抬起 ------------------------------------------- */
-.sec__head h2 {
-  clip-path: inset(0 0 105% 0);
-  animation: none;
-}
-.sec__head.in h2 {
-  animation: titleRise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* 标题揭示：默认完全可见，只有 JS 确认开启动画时才隐藏 → 动效失效也不会丢标题 */
+.sec__head h2 { clip-path: none; }
+.js-motion .sec__head:not(.in) h2 { clip-path: inset(0 0 105% 0); }
+.js-motion .sec__head.in h2 {
+  animation: titleRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes titleRise {
   from { clip-path: inset(0 0 105% 0); translate: 0 8px; }
-  to   { clip-path: inset(0 0 -12% 0); translate: 0 0; }
+  to   { clip-path: inset(0 0 -14% 0); translate: 0 0; }
 }
 
 /* 减弱动效 --------------------------------------------------------- */
@@ -1325,4 +1325,308 @@ dialog.sheet::backdrop {
 }
 @media (min-width: 901px) {
   .contact__r .phone__num { font-size: clamp(28px, 3vw, 40px); }
+}
+/* ==========================================================================
+   手机端专项（≤1024 重排，≤640 精修）
+   ========================================================================== */
+
+/* --- 导航：电话框缩小，别抢主视觉 -------------------------------- */
+@media (max-width: 640px) {
+  .nav__cta {
+    padding: 7px 12px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .mark__a { font-size: 20px; }
+  .mark__b { font-size: 9px; letter-spacing: 0.16em; }
+}
+
+/* --- 首屏叠卡：手机改成三卡错落的紧凑组，不再散 ------------------ */
+@media (max-width: 1024px) {
+  .hero__stack {
+    height: auto;
+    aspect-ratio: 4 / 3.4;
+    margin-top: 6px;
+  }
+  .stack__card--1 { width: 68%; left: 0;   top: 0;    aspect-ratio: 3 / 2; }
+  .stack__card--2 { width: 38%; right: 0;  top: 16%;  aspect-ratio: 3 / 4; }
+  .stack__card--3 { width: 54%; left: 10%; bottom: 0; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 640px) {
+  .hero__stack { aspect-ratio: 1 / 1; }
+  .stack__card--1 { width: 70%; }
+  .stack__card--2 { width: 40%; top: 14%; }
+  .stack__card--3 { width: 56%; left: 8%; }
+  .stack__card { box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9); }
+}
+
+/* --- 首屏：收紧留白，让标题和按钮尽早出现 ------------------------ */
+@media (max-width: 640px) {
+  .hero { padding: 92px 20px 48px; gap: 30px; }
+  .hero h1 { font-size: clamp(38px, 11.5vw, 56px); margin-bottom: 18px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.12em; padding-left: 24px; margin-bottom: 18px; }
+  .hero__sub { font-size: 14.5px; line-height: 1.7; }
+  .hero__act { margin-top: 26px; gap: 10px; }
+  .hero__act .btn { flex: 1 1 45%; padding: 13px 14px; font-size: 14px; }
+  .hero__note { font-size: 11px; letter-spacing: 0.08em; }
+}
+
+/* --- 数字条：手机两列，字不要挤 -------------------------------- */
+@media (max-width: 640px) {
+  .tape__row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 10px;
+    padding: 22px 0;
+  }
+  .tape__row b { font-size: 26px; }
+  .tape__row span { font-size: 11px; letter-spacing: 0.06em; }
+}
+
+/* --- 筛选：标签与 chip 同一行起排，省掉整行空白 ------------------ */
+@media (max-width: 640px) {
+  .filter {
+    gap: 7px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+  }
+  .filter__label {
+    width: 100%;
+    margin: 0 0 2px;
+    font-size: 10px;
+  }
+  .filter--sub { margin-top: -12px; }
+  .chip {
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+  .filter__hit { margin-bottom: 14px; font-size: 11px; }
+}
+
+/* --- 作品卡：手机上竖图必须给竖框，否则内容被裁掉 ---------------- */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .card.is-wide { grid-column: span 1; }
+  .card.is-wide .card__frame { aspect-ratio: 4 / 3; }
+  .card.is-wide .card__t { font-size: 19px; }
+  .card__frame { aspect-ratio: 4 / 3; }
+  .card__frame.is-tall { aspect-ratio: 3 / 4; }
+  /* 竖长成品图：完整显示，不裁 */
+  .card__frame.is-fit img { padding: 2%; }
+  .card__tag { top: 9px; left: 9px; font-size: 9.5px; padding: 4px 7px; }
+  .card__foot { padding-top: 11px; gap: 10px; }
+  .card__t { font-size: 16.5px; }
+  .card__d { font-size: 11.5px; }
+  .card__go { font-size: 10.5px; padding: 5px 8px; }
+}
+
+/* --- 能做什么：手机单列，卡片之间留够呼吸 ------------------------ */
+@media (max-width: 640px) {
+  .bento { grid-template-columns: 1fr; gap: 14px; }
+  .cell { padding: 22px 20px; }
+  .cell h3 { font-size: 20px; margin-bottom: 10px; }
+  .cell p { font-size: 13.5px; line-height: 1.75; }
+  .cell ul { margin-top: 14px; font-size: 12px; gap: 6px; }
+  .cell__n { top: 20px; right: 20px; font-size: 10px; }
+}
+
+/* --- 流程 / 联系：手机收紧 -------------------------------------- */
+@media (max-width: 640px) {
+  .contact { padding-top: 60px; padding-bottom: 60px; }
+  .contact h2 { font-size: clamp(28px, 8.5vw, 40px); }
+  .contact__l p { font-size: 14px; }
+  .phone { padding: 18px 16px !important; margin-bottom: 22px; }
+  .phone__num { font-size: 27px; }
+  .phone__hint { font-size: 11px; }
+  .contact__list li { padding: 11px 0; font-size: 13px; }
+  .contact__list b { font-size: 12.5px; }
+  .contact__list span { font-size: 12.5px; }
+  .btn--call { width: 100%; }
+  .foot {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 22px 20px;
+    font-size: 11.5px;
+  }
+}
+
+/* --- 详情抽屉：手机上全屏铺满，图不被挤 -------------------------- */
+@media (max-width: 640px) {
+  .sheet { width: 100%; height: 100%; max-height: 100%; }
+  .sheet__body { grid-template-columns: 1fr; }
+  .sheet__bar { height: 56px; padding: 0 16px; }
+  .media__stage img { max-height: 62vh; }
+  .sheet__info { padding: 20px 18px 96px; }
+  .sheet__info h3 { font-size: 22px; }
+}
+/* --- 手机：卡片与导航之间留出安全距离，标题不再被压 --------------- */
+@media (max-width: 640px) {
+  .card__frame { aspect-ratio: 4 / 3; }
+  /* 竖图用 3:4，横图用 4:3，避免统一比例把画面切坏 */
+  .card__frame.is-tall { aspect-ratio: 3 / 4; }
+  .card__frame.is-fit  { aspect-ratio: 3 / 4; }
+  /* 卡片间多留一点，滚动时更好区分 */
+  .grid { gap: 30px; }
+}
+
+/* 滚动锚点补偿：scrollIntoView 时不会被固定导航盖住 */
+section[id], .sec__head { scroll-margin-top: 76px; }
+/* --- 手机常驻联系条：只在窄屏出现，随手可拨 ---------------------- */
+.callbar { display: none; }
+
+@media (max-width: 640px) {
+  .callbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(11, 12, 13, 0.92);
+    border-top: 1px solid var(--line2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transform: translateY(110%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .callbar.is-on { transform: none; }
+
+  .callbar__num {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .callbar__num b {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+    color: var(--bone);
+  }
+  .callbar__num i {
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .callbar__btn {
+    flex: none;
+    padding: 11px 20px;
+    border-radius: var(--r);
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .callbar__btn:active { transform: scale(0.97); }
+
+  /* 底部留出联系条高度，别把页脚内容压住 */
+  .foot { padding-bottom: 84px !important; }
+}
+/* --- 修正：卡片标题不要被固定导航压住 ---------------------------- */
+/* 导航是 fixed，滚动时卡片会从它下面经过；给导航加不透明底已足够，
+   关键是避免卡片标题恰好停在导航下方被裁切。用 scroll-padding 兜底 */
+html { scroll-padding-top: 84px; }
+
+/* --- 修正：竖图封面在宽框里左右大片空白 -------------------------- */
+/* 数据层已把封面换成接近 3:4 的图；这里再把 3:4 收窄到 4:5，
+   让竖图填满宽度，不再出现"一条窄图浮在灰底上" */
+.card__frame.is-tall { aspect-ratio: 4 / 5; }
+.card__frame.is-tall img { object-fit: cover; }
+
+@media (max-width: 640px) {
+  /* 手机：竖图用 4:5，横图用 4:3，各自填满 */
+  .card__frame { aspect-ratio: 4 / 3; }
+  .card__frame.is-tall { aspect-ratio: 4 / 5; }
+  .card__frame.is-fit  { aspect-ratio: 4 / 3; }
+  .card__frame.is-fit img { object-fit: contain; padding: 2%; }
+}
+/* --- 手机：导航改成实底，卡片不会从下面透出来 ------------------- */
+@media (max-width: 640px) {
+  .nav.is-stuck {
+    background: var(--ink);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* 卡片到达视口顶部时，让出导航高度，标题永远完整 */
+  .card { scroll-margin-top: 84px; }
+  .grid { padding-top: 4px; }
+}
+/* --- 手机：进度条收细，减少存在感；导航实底后别露红边 ------------ */
+@media (max-width: 640px) {
+  .progress { height: 1.5px; }
+  .progress i { background: linear-gradient(90deg, var(--accent), rgba(224, 71, 47, 0.35)); }
+  /* 导航顶部对齐，避免进度条下面出现一条黑缝 */
+  .nav { top: 0; }
+}
+/* --- 桌面：竖图封面限量，别把整列拉太长 ------------------------- */
+/* 双列布局里，竖图卡片比横图高一倍会破坏节奏。
+   桌面端竖图框收紧到 4:5，并且用 grid-auto-rows 的视觉差异控制在可接受范围 */
+@media (min-width: 641px) {
+  .card__frame.is-tall { aspect-ratio: 4 / 5; }
+  .grid { align-items: start; }
+}
+/* --- 作品网格：CSS 瀑布流，长短卡各自堆叠不留大洞 ---------------- */
+/* grid-row 用 masonry 不受支持时，退化为两列 column 布局，效果接近 */
+@media (min-width: 641px) {
+  .grid {
+    display: block;
+    column-count: 2;
+    column-gap: clamp(14px, 1.6vw, 24px);
+  }
+  .card {
+    display: inline-block;
+    width: 100%;
+    break-inside: avoid;
+    margin-bottom: clamp(20px, 2.2vw, 34px);
+    vertical-align: top;
+  }
+  /* 瀑布流里 is-wide 失去意义，统一成一列宽 */
+  .card.is-wide { column-span: none; }
+  .card.is-wide .card__frame { aspect-ratio: 3 / 2; }
+  .card.is-wide .card__t { font-size: clamp(17px, 1.5vw, 21px); }
+}
+
+/* 手机保持单列（上面已有 1fr，这里不改） */
+/* --- 修正：竖长图在固定框里被裁掉头尾，改用完整显示 --------------- */
+/* object-fit:cover 会在 4:5 框里切掉竖图的上下；竖图改用 contain，
+   背景给同色，观感上不突兀 */
+/* 竖图：完整显示 + 同图模糊铺底，左右不留生硬色块 */
+.card__frame.is-tall {
+  background-color: #0f1012;
+  background-size: cover;
+  background-position: center;
+}
+.card__frame.is-tall img {
+  object-fit: contain;
+  padding: 0;
+  filter: saturate(0.95) contrast(1.02);
+}
+/* 用外层已有的 lqip 做背景底，再压一层极淡暗罩保证对比 */
+.card__frame.is-tall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) saturate(1.15) brightness(0.55);
+  transform: scale(1.12);
+  z-index: 0;
+  opacity: 0.9;
+}
+.card__frame.is-tall img { position: relative; z-index: 1; }
+/* --- 桌面：竖图框收到 1:1，和横图卡高度差不再悬殊 ---------------- */
+@media (min-width: 641px) {
+  .card__frame.is-tall { aspect-ratio: 1 / 1; }
+  .card__frame.is-fit  { aspect-ratio: 1 / 1; }
 }
