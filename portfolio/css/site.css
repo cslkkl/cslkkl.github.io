@@ -629,10 +629,11 @@ section { position: relative; }
   color: var(--muted);
 }
 
-.cell--print { grid-column: span 4; }
-.cell--wall { grid-column: span 2; }
-.cell--screen { grid-column: span 2; }
-.cell--machine { grid-column: span 4; }
+.cell--print { grid-column: span 3; }
+.cell--wall { grid-column: span 3; }
+.cell--screen { grid-column: span 3; }
+.cell--web { grid-column: span 3; }
+.cell--machine { grid-column: span 6; }
 
 .cell--machine {
   background:
@@ -1003,7 +1004,7 @@ section { position: relative; }
   .sheet__info { border-left: 0; border-top: 1px solid var(--line); }
   .sheet__media { min-height: 46vh; }
   .contact { grid-template-columns: 1fr; }
-  .cell--print, .cell--wall, .cell--screen, .cell--machine { grid-column: span 3; }
+  .cell--print, .cell--wall, .cell--screen, .cell--web, .cell--machine { grid-column: span 3; }
 }
 
 @media (max-width: 760px) {
@@ -1016,7 +1017,7 @@ section { position: relative; }
   .card, .card:nth-child(n) { grid-column: span 2; }
   .card.is-wide .card__frame { aspect-ratio: 16 / 10; }
   .card__frame { aspect-ratio: 4 / 3; }
-  .cell--print, .cell--wall, .cell--screen, .cell--machine { grid-column: span 6; }
+  .cell--print, .cell--wall, .cell--screen, .cell--web, .cell--machine { grid-column: span 6; }
   .steps li {
     grid-template-columns: 46px 1fr;
     gap: 6px 14px;
@@ -1030,7 +1031,7 @@ section { position: relative; }
 }
 
 @media (max-width: 460px) {
-  .cell--print, .cell--wall, .cell--screen, .cell--machine { grid-column: span 12; }
+  .cell--print, .cell--wall, .cell--screen, .cell--web, .cell--machine { grid-column: span 12; }
   .btn { padding: 13px 22px; font-size: 14px; }
   .hero__act { gap: 10px; }
 }
@@ -1040,4 +1041,24 @@ section { position: relative; }
   .rise { opacity: 1; transform: none; }
   .card { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
+}
+
+/* 双轴筛选 ------------------------------------------------------------------ */
+.filter__label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  align-self: center;
+  margin-right: 4px;
+}
+.filter--sub {
+  margin-top: -22px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.filter__hit {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 20px;
 }
