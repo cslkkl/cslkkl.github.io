@@ -46,6 +46,7 @@
         '<span class="card__tag">' + item.catName + "</span>" +
         '<img src="img/' + cover.id + '.webp" alt="' + cover.alt + '" ' +
           'width="' + cover.w + '" height="' + cover.h + '" loading="lazy" decoding="async">' +
+        '<span class="card__spot" aria-hidden="true"></span>' +
       "</div>" +
       '<div class="card__foot">' +
         '<span class="card__meta">' +
@@ -65,12 +66,44 @@
              (curScene === "all" || d.scene === curScene);
     });
 
+    // FLIP：先把现有卡片的位置记下来，重排后从旧位置滑到新位置
+    var before = {};
+    Array.prototype.forEach.call(grid.children, function (el) {
+      before[el.getAttribute("data-id")] = el.getBoundingClientRect();
+    });
+
     grid.innerHTML = "";
     view.forEach(function (item, i) { grid.appendChild(cardEl(item, i)); });
     empty.hidden = view.length > 0;
     hit.textContent = view.length
       ? "共 " + view.length + " 件"
       : "";
+
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && Object.keys(before).length) {
+      Array.prototype.forEach.call(grid.children, function (el) {
+        var id = el.getAttribute("data-id");
+        var prev = before[id];
+        if (!prev) return;                       // 新出现的卡片走自己的入场动画
+        var now = el.getBoundingClientRect();
+        var dx = prev.left - now.left;
+        var dy = prev.top - now.top;
+        if (!dx && !dy) return;                  // 位置没变就不动
+        el.style.animation = "none";
+        el.style.opacity = "1";
+        el.style.transition = "none";
+        el.style.transform = "translate(" + dx + "px," + dy + "px)";
+        requestAnimationFrame(function () {
+          el.style.transition = "transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)";
+          el.style.transform = "translate(0,0)";
+        });
+        el.addEventListener("transitionend", function done() {
+          el.style.transition = "";
+          el.style.transform = "";
+          el.removeEventListener("transitionend", done);
+        });
+      });
+    }
   }
 
   /* ---------------- 双轴筛选 ---------------- */
@@ -285,6 +318,40 @@
     }
   }
 
+  /* ---------------- 卡片：跟随光标的高光 ---------------- */
+  (function spotlight() {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    grid.addEventListener("pointermove", function (e) {
+      var frame = e.target.closest && e.target.closest(".card__frame");
+      if (!frame) return;
+      var r = frame.getBoundingClientRect();
+      frame.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      frame.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  })();
+
+  /* ---------------- 按钮磁吸 ---------------- */
+  (function magnetic() {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    Array.prototype.forEach.call(document.querySelectorAll(".btn"), function (btn) {
+      btn.addEventListener("pointermove", function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = (e.clientX - r.left - r.width / 2) / r.width;
+        var dy = (e.clientY - r.top - r.height / 2) / r.height;
+        btn.style.transform =
+          "translate(" + (dx * 7).toFixed(2) + "px," + (dy * 5).toFixed(2) + "px)";
+      });
+      btn.addEventListener("pointerleave", function () {
+        btn.style.transform = "";
+      });
+    });
+  })();
+
   /* ---------------- 滚动入场 ---------------- */
   var targets = Array.prototype.slice.call(document.querySelectorAll(".sec__head, .cell, .steps li, .contact > *"));
   targets.forEach(function (t) { t.classList.add("rise"); });
@@ -307,6 +374,46 @@
   setTimeout(function () {
     targets.forEach(function (t) { t.classList.add("in"); });
   }, 2200);
+
+  /* ---------------- 数字条滚动计数 ---------------- */
+  (function countUp() {
+    var els = Array.prototype.slice.call(document.querySelectorAll(".tape__row b"));
+    if (!els.length) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    els.forEach(function (el) {
+      el.dataset.target = el.textContent.trim();
+    });
+
+    function run(el) {
+      var to = parseInt(el.dataset.target, 10);
+      if (isNaN(to)) return;
+      if (reduce) { el.textContent = to; return; }
+      var from = 0, dur = 1100, t0 = 0;
+      function tick(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1);
+        // easeOutExpo：快到慢，末位稳稳停住
+        var e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        el.textContent = Math.round(from + (to - from) * e);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = to;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            run(en.target);
+            io2.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.6 });
+      els.forEach(function (el) { el.textContent = "0"; io2.observe(el); });
+    }
+  })();
 
   /* ---------------- 启动 ---------------- */
   buildFilters();
