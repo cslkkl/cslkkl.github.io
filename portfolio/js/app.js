@@ -20,6 +20,9 @@
   var btnPrev = document.getElementById("sPrev");
   var btnNext = document.getElementById("sNext");
   var btnClose = document.getElementById("sClose");
+  var fCat = document.getElementById("fCat");
+  var fScene = document.getElementById("fScene");
+  var hit = document.getElementById("hit");
 
   var view = [];       // 当前筛选后的列表
   var cur = 0;         // 当前案例索引
@@ -56,29 +59,89 @@
     return b;
   }
 
-  function render(filter) {
-    view = filter && filter !== "all"
-      ? DATA.filter(function (d) { return d.category === filter; })
-      : DATA.slice();
+  function render() {
+    view = DATA.filter(function (d) {
+      return (curCat === "all" || d.category === curCat) &&
+             (curScene === "all" || d.scene === curScene);
+    });
 
     grid.innerHTML = "";
     view.forEach(function (item, i) { grid.appendChild(cardEl(item, i)); });
     empty.hidden = view.length > 0;
+    hit.textContent = view.length
+      ? "共 " + view.length + " 件"
+      : "";
   }
 
-  /* ---------------- 筛选 ---------------- */
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  chips.forEach(function (c) {
-    c.addEventListener("click", function () {
-      chips.forEach(function (x) {
-        x.classList.remove("is-on");
-        x.setAttribute("aria-selected", "false");
-      });
-      c.classList.add("is-on");
-      c.setAttribute("aria-selected", "true");
-      render(c.getAttribute("data-filter"));
+  /* ---------------- 双轴筛选 ---------------- */
+  var curCat = "all";
+  var curScene = "all";
+
+  function buildFilters() {
+    var catOrder = ["all", "print", "wall", "screen", "web"];
+    var catLabel = { all: "全部" };
+    var catN = { all: DATA.length };
+    DATA.forEach(function (d) {
+      catLabel[d.category] = d.catName;
+      catN[d.category] = (catN[d.category] || 0) + 1;
     });
-  });
+
+    catOrder.forEach(function (k) {
+      if (k !== "all" && !catN[k]) return;
+      var b = document.createElement("button");
+      b.className = "chip" + (k === "all" ? " is-on" : "");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", k === "all" ? "true" : "false");
+      b.setAttribute("data-k", k);
+      b.innerHTML = (catLabel[k] || k) + "<i>" + catN[k] + "</i>";
+      b.addEventListener("click", function () {
+        curCat = k;
+        sync(this);
+        render();
+      });
+      fCat.appendChild(b);
+    });
+
+    var sceneN = { all: DATA.length };
+    var sceneLabel = { all: "全部" };
+    DATA.forEach(function (d) {
+      if (!d.scene) return;
+      sceneLabel[d.scene] = d.sceneName || d.scene;
+      sceneN[d.scene] = (sceneN[d.scene] || 0) + 1;
+    });
+    var sceneKeys = ["all"].concat(
+      Object.keys(sceneN).filter(function (k) { return k !== "all"; })
+    );
+
+    sceneKeys.forEach(function (k) {
+      var b = document.createElement("button");
+      b.className = "chip" + (k === "all" ? " is-on" : "");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", k === "all" ? "true" : "false");
+      b.setAttribute("data-k", k);
+      b.innerHTML = (sceneLabel[k] || k) + "<i>" + sceneN[k] + "</i>";
+      b.addEventListener("click", function () {
+        curScene = k;
+        sync(this);
+        render();
+      });
+      fScene.appendChild(b);
+    });
+
+    function sync(el) {
+      Array.prototype.forEach.call(
+        el.parentNode.querySelectorAll(".chip"),
+        function (x) {
+          x.classList.remove("is-on");
+          x.setAttribute("aria-selected", "false");
+        }
+      );
+      el.classList.add("is-on");
+      el.setAttribute("aria-selected", "true");
+    }
+  }
 
   /* ---------------- 详情 ---------------- */
   function drawShot() {
@@ -246,5 +309,6 @@
   }, 2200);
 
   /* ---------------- 启动 ---------------- */
-  render("all");
+  buildFilters();
+  render();
 })();

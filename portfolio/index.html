@@ -46,7 +46,7 @@
     <div class="hero__text">
       <p class="eyebrow">商业设计代做 · 青岛 / 远程</p>
       <h1>把稿子做到<br><em>能上机</em>为止。</h1>
-      <p class="hero__sub">19 个真实交付案例，每一件都带成品尺寸、出血和分辨率，不只是好看。</p>
+      <p class="hero__sub">40 个真实交付案例，每一件都带成品尺寸、出血和分辨率，不只是好看。</p>
       <div class="hero__act">
         <a class="btn" href="#work">看作品</a>
         <a class="btn btn--ghost" href="#contact">谈一个项目</a>
@@ -69,8 +69,8 @@
   <!-- ===================== 数字条 ===================== -->
   <section class="tape" aria-label="交付概览">
     <div class="tape__row">
-      <div><b>19</b><span>已交付案例</span></div>
-      <div><b>45</b><span>成品图入册</span></div>
+      <div><b>40</b><span>已交付案例</span></div>
+      <div><b>104</b><span>成品图入册</span></div>
       <div><b>4</b><span>物料大类</span></div>
       <div><b>300</b><span>DPI 印刷基准</span></div>
     </div>
@@ -80,60 +80,72 @@
   <section class="work" id="work">
     <div class="sec__head">
       <h2>作品</h2>
-      <p>按物料类型筛选。点开任意一件看规格与全部成品图。</p>
+      <p>两轴筛选：按物料看工艺，按行业看场景。点开任意一件看规格与全部成品图。</p>
     </div>
 
-    <div class="filter" role="tablist" aria-label="按物料筛选">
-      <button class="chip is-on" role="tab" aria-selected="true" data-filter="all">全部<i data-n="19"></i></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="print">纸品印刷<i data-n="7"></i></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="wall">空间物料<i data-n="3"></i></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="screen">屏幕物料<i data-n="7"></i></button>
-      <button class="chip" role="tab" aria-selected="false" data-filter="poster">海报<i data-n="2"></i></button>
+    <div class="filter" id="fCat" role="tablist" aria-label="按物料筛选">
+      <span class="filter__label">物料</span>
     </div>
+    <div class="filter filter--sub" id="fScene" role="tablist" aria-label="按行业筛选">
+      <span class="filter__label">行业</span>
+    </div>
+
+    <p class="filter__hit" id="hit" aria-live="polite"></p>
 
     <div class="grid" id="grid" aria-live="polite"></div>
-    <p class="grid__empty" id="empty" hidden>这一类暂时没有作品。</p>
+    <p class="grid__empty" id="empty" hidden>这个组合暂时没有作品，换个筛选试试。</p>
   </section>
 
   <!-- ===================== 能做什么 ===================== -->
   <section class="craft" id="craft">
     <div class="sec__head">
       <h2>能做什么</h2>
-      <p>四种物料，四条不同的工艺链，不是一套模板换个尺寸。</p>
+      <p>五条工艺链，各干各的活，不是一套模板换个尺寸。</p>
     </div>
 
     <div class="bento">
       <article class="cell cell--print">
         <h3>纸品印刷</h3>
-        <p>名片、菜单、三折页、会刊、画册、拼豆图纸。按 mm 排，出血、裁切线、折线安全边一次给全，交印厂不用返工。</p>
+        <p>名片、菜单、三折页、会刊、画册、手册、宣传页、明信片、标签、海报。按 mm 排，出血、裁切线、折线安全边一次给全，交印厂不用返工。</p>
         <ul>
           <li>300 DPI 印刷 PDF</li>
           <li>3 mm 出血 + 裁切线</li>
           <li>矢量文字可改稿</li>
         </ul>
-        <span class="cell__n">7 件</span>
+        <span class="cell__n">18 件</span>
       </article>
 
       <article class="cell cell--wall">
         <h3>空间物料</h3>
-        <p>展板、文化墙、背景板、门头。按现场墙色采样底板，按远距离识读定字高，按实际安装位置留空。</p>
+        <p>展板、文化墙、背景板、门头、KT板、点位图。按现场墙色采样底板，按远距离识读定字高，按实际安装位置留空。</p>
         <ul>
-          <li>超大画幅 11:1 也能出</li>
+          <li>超大画幅 4m 也能出</li>
           <li>逐层拆开可单独取掉</li>
           <li>UV 直喷 / 写真背胶</li>
         </ul>
-        <span class="cell__n">3 件</span>
+        <span class="cell__n">5 件</span>
       </article>
 
       <article class="cell cell--screen">
         <h3>屏幕物料</h3>
-        <p>直播背景、贴图、电商主图与详情页、竖屏封面。按平台真实窗口比例挖空和留位，不用目测对位。</p>
+        <p>直播背景、贴图、飘屏动图、电商主图与详情页、竖屏封面、汇报 PPT、排班表。按平台真实窗口比例挖空和留位，不用目测对位。</p>
         <ul>
           <li>16:9 / 4:3 / 9:16 多档</li>
           <li>分层 PNG 可自己叠字</li>
           <li>SKU 全色一次出齐</li>
         </ul>
-        <span class="cell__n">7 件</span>
+        <span class="cell__n">16 件</span>
+      </article>
+
+      <article class="cell cell--web">
+        <h3>网页页面</h3>
+        <p>会议 H5、活动邀请页、作品展示站、可复用的前端组件。微信里点开就能看，移动优先，零第三方依赖，字体子集化控体积。</p>
+        <ul>
+          <li>移动优先 · 390–1440 自适应</li>
+          <li>零外部请求，加载快</li>
+          <li>静态托管，改完即上线</li>
+        </ul>
+        <span class="cell__n">1 件</span>
       </article>
 
       <article class="cell cell--machine">
