@@ -2,6 +2,12 @@
 (function () {
   "use strict";
 
+  // 只有确认能跑动效时才启用"标题遮罩揭示"这类会隐藏内容的动画，
+  // 避免 JS 出错或动效被禁时标题永久不可见。
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-motion");
+  }
+
   var DATA = window.CASES || [];
   var grid = document.getElementById("grid");
   var empty = document.getElementById("empty");
@@ -39,7 +45,8 @@
     var first = item.images[0];
     var cover = item.images.filter(function (x) { return x.id === item.cover; })[0] || first;
     var fit = (cover.ratio > 2.1 || cover.ratio < 0.5) ? " is-fit" : "";
-    if (cover.ratio < 0.95 && cover.ratio >= 0.5) fit += " is-tall";
+    // 竖图封面统一走竖框，横图走横框，避免宽框里左右留白
+    if (item.portrait) fit += " is-tall";
     if (i % 5 === 0 && cover.ratio > 1.9) b.className += " is-wide";
     b.innerHTML =
       '<div class="card__frame' + fit + '" style="background-image:url(' + cover.lqip + ')">' +
@@ -273,12 +280,24 @@
   /* ---------------- 导航 / 进度 ---------------- */
   var nav = document.getElementById("nav");
   var bar = document.querySelector("#progress i");
+  var callbar = document.querySelector(".callbar");
+  var contactEl = document.getElementById("contact");
 
   function onScroll() {
     var y = window.scrollY;
     nav.classList.toggle("is-stuck", y > 24);
     var h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+
+    // 手机联系条：离开首屏后出现；滚到联系区附近时收起，避免重复占位
+    if (callbar) {
+      var nearContact = false;
+      if (contactEl) {
+        var r = contactEl.getBoundingClientRect();
+        nearContact = r.top < window.innerHeight * 0.75 && r.bottom > 0;
+      }
+      callbar.classList.toggle("is-on", y > 500 && !nearContact);
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
