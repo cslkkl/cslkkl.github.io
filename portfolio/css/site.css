@@ -1733,23 +1733,27 @@ html { scroll-padding-top: 84px; }
 }
 /* --- 叠卡收紧成一组：概念图里三张是压在一起的样张 ------------------ */
 @media (min-width: 1025px) {
+  /* 三张样张：主位偏左、竖图压右侧、第三张落左下，留出呼吸缝 */
   .stack__card--1 {
-    width: 66%;
+    width: 62%;
     left: 0;
-    top: 2%;
+    top: 4%;
     aspect-ratio: 3 / 2;
+    z-index: 3;
   }
   .stack__card--2 {
-    width: 40%;
+    width: 38%;
     right: 0;
-    top: 14%;
+    top: 20%;
     aspect-ratio: 3 / 4.2;
+    z-index: 4;
   }
   .stack__card--3 {
-    width: 52%;
-    left: 12%;
-    bottom: 2%;
-    aspect-ratio: 4 / 3;
+    width: 50%;
+    left: 9%;
+    bottom: 0;
+    aspect-ratio: 16 / 10;
+    z-index: 2;
   }
 }
 /* --- 标题红线：概念图里是一道实心粗划，不是细线 ------------------- */
