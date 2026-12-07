@@ -312,9 +312,14 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
   position: absolute;
   margin: 0;
   overflow: hidden;
-  border-radius: var(--r);
+  border-radius: 3px;
   background: var(--ink3);
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  /* 概念图那套"实物样张"的投影：近景硬影 + 远景软影 + 一圈极淡高光边 */
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.55),
+    0 14px 28px -10px rgba(0, 0, 0, 0.72),
+    0 42px 90px -34px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -1630,3 +1635,141 @@ html { scroll-padding-top: 84px; }
   .card__frame.is-tall { aspect-ratio: 1 / 1; }
   .card__frame.is-fit  { aspect-ratio: 1 / 1; }
 }
+/* ==========================================================================
+   概念图落地（2026-12-07）
+   对齐参考图：样张有实体感、背景有暖光、留白更足、数字条带分隔线
+   ========================================================================== */
+
+/* --- 1. 叠卡：轻微旋转 + 更真实的接触影 ---------------------------- */
+.stack__card--1 { transform: rotate(-1.6deg); }
+.stack__card--2 { transform: rotate(2.2deg); }
+.stack__card--3 { transform: rotate(-0.8deg); }
+
+/* 每张卡下面再压一层"落地影"，让样张像浮在桌面上而不只是有阴影 */
+.stack__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* 卡片边角的纸感：极细高光沿上沿走一道 */
+.stack__card img {
+  filter: saturate(1.02) contrast(1.03) brightness(1.01);
+}
+
+/* --- 2. 背景暖光晕：比之前更暖、更收，像一束侧光 ------------------ */
+.aura {
+  background:
+    radial-gradient(46vw 40vw at 20% 16%, rgba(224, 71, 47, 0.16), transparent 60%),
+    radial-gradient(40vw 36vw at 78% 30%, rgba(198, 138, 76, 0.10), transparent 62%),
+    radial-gradient(34vw 30vw at 50% 92%, rgba(224, 71, 47, 0.07), transparent 58%);
+  filter: blur(52px);
+}
+
+/* --- 3. 首屏：留白拉满，标题更早出现但空间更从容 ------------------ */
+.hero {
+  padding: 148px var(--pad) 104px;
+  gap: clamp(32px, 5.5vw, 96px);
+}
+.hero h1 {
+  letter-spacing: -0.018em;
+  margin-bottom: 32px;
+}
+.hero__sub {
+  max-width: 36ch;
+  line-height: 1.85;
+}
+.hero__act { margin-top: 46px; gap: 14px; }
+.hero__note { margin-top: 24px; }
+
+/* --- 4. 数字条：竖分隔线 + 更大字，像概念图那条横带 -------------- */
+.tape { background: transparent; }
+.tape__row {
+  padding: 42px var(--pad);
+  gap: 0;
+}
+.tape__row div {
+  position: relative;
+  padding-left: 34px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tape__row div:first-child { padding-left: 0; }
+.tape__row div + div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--line2);
+}
+.tape__row b {
+  font-size: clamp(32px, 3.6vw, 52px);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.tape__row span {
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+/* --- 5. 区块间距：概念图那种大留白 -------------------------------- */
+.work, .craft, .flow { padding-top: clamp(96px, 9vw, 150px); }
+.sec__head { margin-bottom: clamp(40px, 4.6vw, 68px); }
+
+@media (max-width: 640px) {
+  .hero { padding: 104px 20px 64px; gap: 34px; }
+  .hero h1 { margin-bottom: 20px; }
+  .tape__row { padding: 28px 20px; }
+  .tape__row div { padding-left: 0; }
+  .tape__row div + div::before { display: none; }
+  .work, .craft, .flow { padding-top: 68px; }
+}
+/* --- 叠卡收紧成一组：概念图里三张是压在一起的样张 ------------------ */
+@media (min-width: 1025px) {
+  .stack__card--1 {
+    width: 66%;
+    left: 0;
+    top: 2%;
+    aspect-ratio: 3 / 2;
+  }
+  .stack__card--2 {
+    width: 40%;
+    right: 0;
+    top: 14%;
+    aspect-ratio: 3 / 4.2;
+  }
+  .stack__card--3 {
+    width: 52%;
+    left: 12%;
+    bottom: 2%;
+    aspect-ratio: 4 / 3;
+  }
+}
+/* --- 标题红线：概念图里是一道实心粗划，不是细线 ------------------- */
+.hero h1 em { padding-bottom: 10px; }
+.hero h1 em::after {
+  height: 9px;
+  box-shadow: 0 0 22px rgba(224, 71, 47, 0.35);
+}
+
+/* --- 按钮：概念图里主按钮更宽、圆角更小、字距更松 ----------------- */
+.btn {
+  padding: 15px 34px;
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+  font-size: 14.5px;
+}
+.btn--ghost {
+  border-color: rgba(240, 237, 230, 0.22);
+}
+
+/* --- 页眉的字标稍收，给右侧导航让位 ------------------------------- */
+.mark__a { letter-spacing: 0.02em; }
+.mark__b { letter-spacing: 0.22em; font-size: 10px; }
