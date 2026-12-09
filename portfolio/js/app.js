@@ -1,4 +1,4 @@
-/* YG DESIGN 作品集交互 */
+/* KKL DESIGN 作品集交互 */
 (function () {
   "use strict";
 

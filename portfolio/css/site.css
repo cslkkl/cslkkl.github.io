@@ -1,18 +1,18 @@
 /* ==========================================================================
-   YG DESIGN · 作品集
+   KKL DESIGN · 作品集
    版式规范：墨黑 #0B0C0D / 骨白 #F0EDE6 / 朱砂 #E0472F（唯一强调色）
    形状规范：直角系统，圆角统一 2px，按钮与卡片一致，不做胶囊
    字体：思源宋体 Heavy 做标题（印刷语汇），思源黑体做正文
    ========================================================================== */
 
 @font-face {
-  font-family: "YGSerif";
+  font-family: "KKLSerif";
   src: url("../fonts/serif-title.woff2") format("woff2");
   font-weight: 900;
   font-display: swap;
 }
 @font-face {
-  font-family: "YGSans";
+  font-family: "KKLSans";
   src: url("../fonts/sans-body.woff2") format("woff2");
   font-weight: 300 700;
   font-display: swap;
@@ -29,8 +29,8 @@
   --line2: rgba(240, 237, 230, 0.18);
   --accent: #e0472f;
 
-  --serif: "YGSerif", "Source Han Serif SC", "Songti SC", serif;
-  --sans: "YGSans", -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --serif: "KKLSerif", "Source Han Serif SC", "Songti SC", serif;
+  --sans: "KKLSans", -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
 
   --r: 2px;
   --pad: clamp(20px, 5vw, 72px);
@@ -143,9 +143,9 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 }
 .mark__a {
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 .mark__b {
   font-size: 10px;
@@ -1342,7 +1342,7 @@ dialog.sheet::backdrop {
     font-size: 12px;
     letter-spacing: 0;
   }
-  .mark__a { font-size: 20px; }
+  .mark__a { font-size: 17px; }
   .mark__b { font-size: 9px; letter-spacing: 0.16em; }
 }
 
@@ -1775,5 +1775,108 @@ html { scroll-padding-top: 84px; }
 }
 
 /* --- 页眉的字标稍收，给右侧导航让位 ------------------------------- */
-.mark__a { letter-spacing: 0.02em; }
+.mark__a { letter-spacing: 0.01em; }
 .mark__b { letter-spacing: 0.22em; font-size: 10px; }
+/* ==========================================================================
+   能做什么 · 卡片升级（2026-12-09）
+   平面灰块 → 有层次、有编号、有悬停反馈的"工艺卡"
+   ========================================================================== */
+
+.cell {
+  /* 双层边框：外描边 + 内高光，像纸卡压在桌面 */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 20px 44px -30px rgba(0, 0, 0, 0.9);
+  transition:
+    border-color 0.45s,
+    background 0.45s,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s;
+}
+
+@media (hover: hover) {
+  .cell:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 28px 60px -30px rgba(0, 0, 0, 0.95);
+  }
+}
+
+/* 大号数字索引，压在右上角，很淡 */
+.cell__idx {
+  position: absolute;
+  top: clamp(16px, 1.7vw, 24px);
+  right: clamp(78px, 7vw, 108px);
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(28px, 2.8vw, 42px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240, 237, 230, 0.16);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 0.45s, opacity 0.45s;
+}
+@media (hover: hover) {
+  .cell:hover .cell__idx {
+    -webkit-text-stroke-color: rgba(224, 71, 47, 0.55);
+  }
+}
+
+/* 标题下加一条朱砂短线，hover 时变长 */
+.cell h3 {
+  position: relative;
+  padding-bottom: 14px;
+}
+.cell h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 26px;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .cell:hover h3::after { width: 52px; }
+}
+
+/* 卡片内文字稍微提亮，层次拉开 */
+.cell p { color: #cfccc4; }
+.cell li { color: #9a9b9e; }
+.cell li::before { background: var(--accent); opacity: 0.9; }
+
+/* 件数角标改成描边小块，不再只是灰字 */
+.cell__n {
+  top: clamp(16px, 1.7vw, 24px);
+  right: clamp(18px, 2vw, 28px);
+  padding: 4px 9px;
+  border: 1px solid var(--line2);
+  border-radius: 2px;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--bone-dim);
+  background: rgba(240, 237, 230, 0.03);
+}
+
+/* 手机：索引缩小，别抢标题 */
+@media (max-width: 640px) {
+  .cell__idx { font-size: 28px; top: 14px; left: 20px; }
+  .cell h3 { padding-bottom: 11px; font-size: 19px; }
+}
+/* --- 修正：导航遮挡章节标题 ---------------------------------------- */
+/* 导航高 68px，所有 section 锚点留出 84px 偏移 */
+section[id] { scroll-margin-top: 84px; }
+
+/* 导航实底（含桌面），滚动时下方内容不透过 */
+.nav.is-stuck {
+  background: rgba(11, 12, 13, 0.96);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+@media (max-width: 640px) {
+  section[id] { scroll-margin-top: 72px; }
+}
