@@ -53,7 +53,6 @@
         '<span class="card__tag">' + item.catName + "</span>" +
         '<img src="img/' + cover.id + '.webp" alt="' + cover.alt + '" ' +
           'width="' + cover.w + '" height="' + cover.h + '" loading="lazy" decoding="async">' +
-        '<span class="card__spot" aria-hidden="true"></span>' +
       "</div>" +
       '<div class="card__foot">' +
         '<span class="card__meta">' +
@@ -301,75 +300,6 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  /* ---------------- 首屏叠卡鼠标视差 ---------------- */
-  var stack = document.querySelector(".hero__stack");
-  if (stack && window.matchMedia("(hover: hover)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var cards = Array.prototype.slice.call(stack.querySelectorAll(".stack__card"));
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-
-    stack.addEventListener("mousemove", function (e) {
-      var r = stack.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - 0.5;
-      ty = (e.clientY - r.top) / r.height - 0.5;
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    stack.addEventListener("mouseleave", function () {
-      tx = 0; ty = 0;
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-
-    function loop() {
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      cards.forEach(function (c, i) {
-        var d = (i + 1) * 9;
-        c.style.transform =
-          "translate3d(" + (-cx * d).toFixed(2) + "px," + (-cy * d).toFixed(2) + "px,0) " +
-          "rotateY(" + (cx * 5).toFixed(2) + "deg) rotateX(" + (-cy * 5).toFixed(2) + "deg)";
-      });
-      if (Math.abs(cx - tx) > 0.001 || Math.abs(cy - ty) > 0.001) {
-        raf = requestAnimationFrame(loop);
-      } else {
-        raf = 0;
-      }
-    }
-  }
-
-  /* ---------------- 卡片：跟随光标的高光 ---------------- */
-  (function spotlight() {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
-    grid.addEventListener("pointermove", function (e) {
-      var frame = e.target.closest && e.target.closest(".card__frame");
-      if (!frame) return;
-      var r = frame.getBoundingClientRect();
-      frame.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      frame.style.setProperty("--my", (e.clientY - r.top) + "px");
-    }, { passive: true });
-  })();
-
-  /* ---------------- 按钮磁吸 ---------------- */
-  (function magnetic() {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    Array.prototype.forEach.call(document.querySelectorAll(".btn"), function (btn) {
-      btn.addEventListener("pointermove", function (e) {
-        var r = btn.getBoundingClientRect();
-        var dx = (e.clientX - r.left - r.width / 2) / r.width;
-        var dy = (e.clientY - r.top - r.height / 2) / r.height;
-        btn.style.transform =
-          "translate(" + (dx * 7).toFixed(2) + "px," + (dy * 5).toFixed(2) + "px)";
-      });
-      btn.addEventListener("pointerleave", function () {
-        btn.style.transform = "";
-      });
-    });
-  })();
 
   /* ---------------- 滚动入场 ---------------- */
   var targets = Array.prototype.slice.call(document.querySelectorAll(".sec__head, .cell, .steps li, .contact > *"));
