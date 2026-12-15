@@ -282,7 +282,7 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 }
 /* 高度统一由 flex-end 对齐，宽度按图片原始比例自动决定 */
 .film__item img {
-  height: 42vh;
+  height: 41vh;
   min-height: 240px;
   max-height: 460px;
   width: auto;
