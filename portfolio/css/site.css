@@ -72,6 +72,7 @@ html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   background: var(--ink);
+  overflow-x: hidden;
 }
 
 body {
@@ -208,29 +209,36 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
   color: var(--accent);
 }
 
-/* 首屏 -------------------------------------------------------------- */
+/* 首屏：标题在上，胶片条占主体，说明与按钮在下 ------------------- */
 .hero {
   max-width: var(--max);
+  width: 100%;
   margin: 0 auto;
-  padding: 128px var(--pad) var(--s-9);
+  padding: 112px var(--pad) var(--s-8);
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--gutter);
-  align-items: end;
   min-height: 100dvh;
+  align-content: space-between;
+  overflow: hidden;
 }
-.hero__text {
-  grid-column: 1 / 8;
-}
-.hero__stack {
-  grid-column: 8 / 13;
+
+.hero__head { grid-column: 1 / 8; }
+.hero__foot {
+  grid-column: 1 / 13;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
 }
 
 .eyebrow {
   font-size: var(--t-xs);
   letter-spacing: 0.16em;
   color: var(--muted);
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-4);
   padding-left: var(--s-5);
   position: relative;
 }
@@ -250,26 +258,65 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
   font-size: var(--t-2xl);
   line-height: 1.02;
   letter-spacing: -0.02em;
-  margin-bottom: var(--s-6);
 }
-.hero h1 em {
-  font-style: normal;
-  position: relative;
-  display: inline-block;
-  padding-bottom: var(--s-1);
+
+/* 胶片条：四张图横向排开，按各自原始比例定高，底边对齐 ----------- */
+.film {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  max-width: 100%;
 }
-.hero h1 em::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--s-2);
-  background: var(--accent);
+.film::-webkit-scrollbar { display: none; }
+
+.film__item {
+  flex: 0 0 auto;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+/* 高度统一由 flex-end 对齐，宽度按图片原始比例自动决定 */
+.film__item img {
+  height: 42vh;
+  min-height: 240px;
+  max-height: 460px;
+  width: auto;
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--ink3);
+  transition: border-color 0.3s, transform 0.7s var(--ease);
+}
+.film__item:hover img {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.film__item figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+}
+.film__item b {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: var(--t-sm);
+  line-height: 1.3;
+}
+.film__item span {
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+  color: var(--muted);
 }
 
 .hero__sub {
-  max-width: 32ch;
+  max-width: 40ch;
   color: var(--bone-dim);
   font-size: var(--t-base);
   line-height: 1.8;
@@ -278,23 +325,7 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 .hero__act {
   display: flex;
   gap: var(--s-3);
-  margin-top: var(--s-7);
-  flex-wrap: wrap;
-}
-.hero__note {
-  margin-top: var(--s-4);
-  font-size: var(--t-xs);
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-.hero__note::before {
-  content: "";
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  background: var(--accent);
-  margin-right: var(--s-2);
-  vertical-align: 2px;
+  flex: none;
 }
 
 .btn {
@@ -330,30 +361,6 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
   background: rgba(255, 255, 255, 0.18);
   font-size: var(--t-xs);
 }
-
-/* 首屏三栏：整齐并排，直角细边框，无投影无倾斜 -------------------- */
-.hero__stack {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s-3);
-  align-items: end;
-}
-.stack__card {
-  margin: 0;
-  border: 1px solid var(--line);
-  background: var(--ink3);
-  overflow: hidden;
-}
-.stack__card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.stack__card--1 { aspect-ratio: 3 / 4; }
-.stack__card--2 { aspect-ratio: 3 / 4.6; }
-.stack__card--3 { aspect-ratio: 3 / 3.6; }
-
 /* 数字条：1px 竖线分栏 --------------------------------------------- */
 .tape {
   border-top: 1px solid var(--line);
@@ -398,7 +405,7 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 }
 
 /* 区块通用 ---------------------------------------------------------- */
-.work, .craft, .flow, .contact {
+.work, .more, .craft, .flow, .contact {
   max-width: var(--max);
   margin: 0 auto;
   padding: var(--s-9) var(--pad);
@@ -573,6 +580,26 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
   padding: var(--s-8) 0;
 }
 
+/* 更多作品：折叠区 ------------------------------------------------- */
+.more__bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: var(--s-6);
+}
+.more__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  cursor: pointer;
+}
+.more__toggle i {
+  font-style: normal;
+  font-size: var(--t-xs);
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+.more__toggle:hover i { color: #fff; }
+.more .grid { margin-top: 0; }
 /* 能做什么：12 栏网格，卡片只留边框 ------------------------------- */
 .bento {
   display: grid;
@@ -954,8 +981,9 @@ dialog.sheet[open] { animation: sheetIn 0.3s var(--ease); }
     padding-top: 112px;
     min-height: 0;
   }
-  .hero__text, .hero__stack { grid-column: 1 / -1; }
-  .hero__stack { grid-template-columns: repeat(3, 1fr); }
+  .hero__head { grid-column: 1 / -1; }
+  .hero__foot { flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  .film__item img { height: 36vh; }
 
   .sec__head h2 { grid-column: 1 / -1; }
   .sec__head p { grid-column: 1 / -1; }
@@ -984,7 +1012,8 @@ dialog.sheet[open] { animation: sheetIn 0.3s var(--ease); }
   .hero h1 { margin-bottom: var(--s-4); }
   .hero__act { margin-top: var(--s-5); }
   .hero__act .btn { flex: 1 1 45%; padding: var(--s-3); }
-  .hero__stack { gap: var(--s-2); }
+  .film { gap: var(--s-3); }
+  .film__item img { height: 30vh; min-height: 200px; }
 
   .tape__row {
     grid-template-columns: repeat(2, 1fr);
@@ -995,7 +1024,7 @@ dialog.sheet[open] { animation: sheetIn 0.3s var(--ease); }
   .tape__row div + div::before { display: none; }
   .tape__row b { font-size: var(--t-lg); }
 
-  .work, .craft, .flow, .contact { padding: var(--s-8) var(--pad); }
+  .work, .more, .craft, .flow, .contact { padding: var(--s-8) var(--pad); }
   .sec__head { margin-bottom: var(--s-5); }
 
   .filter__label { width: 100%; margin-bottom: var(--s-1); }

@@ -9,6 +9,8 @@
   }
 
   var DATA = window.CASES || [];
+  var FEATURED = DATA.filter(function (d) { return !!d.featured; });
+  var MORE = DATA.filter(function (d) { return !d.featured; });
   var grid = document.getElementById("grid");
   var empty = document.getElementById("empty");
   var sheet = document.getElementById("sheet");
@@ -35,7 +37,7 @@
   var shot = 0;        // 当前图索引
 
   /* ---------------- 卡片渲染 ---------------- */
-  function cardEl(item, i) {
+  function cardEl(item, i, list) {
     var b = document.createElement("button");
     b.className = "card";
     b.type = "button";
@@ -62,12 +64,12 @@
         '<span class="card__go">看详情</span>' +
       "</div>";
 
-    b.addEventListener("click", function () { open(i); });
+    b.addEventListener("click", function () { openIn(list || DATA, i); });
     return b;
   }
 
   function render() {
-    view = DATA.filter(function (d) {
+    view = FEATURED.filter(function (d) {
       return (curCat === "all" || d.category === curCat) &&
              (curScene === "all" || d.scene === curScene);
     });
@@ -79,7 +81,7 @@
     });
 
     grid.innerHTML = "";
-    view.forEach(function (item, i) { grid.appendChild(cardEl(item, i)); });
+    view.forEach(function (item, i) { grid.appendChild(cardEl(item, i, view)); });
     empty.hidden = view.length > 0;
     hit.textContent = view.length
       ? "共 " + view.length + " 件"
@@ -119,8 +121,8 @@
   function buildFilters() {
     var catOrder = ["all", "print", "wall", "screen", "web"];
     var catLabel = { all: "全部" };
-    var catN = { all: DATA.length };
-    DATA.forEach(function (d) {
+    var catN = { all: FEATURED.length };
+    FEATURED.forEach(function (d) {
       catLabel[d.category] = d.catName;
       catN[d.category] = (catN[d.category] || 0) + 1;
     });
@@ -142,9 +144,9 @@
       fCat.appendChild(b);
     });
 
-    var sceneN = { all: DATA.length };
+    var sceneN = { all: FEATURED.length };
     var sceneLabel = { all: "全部" };
-    DATA.forEach(function (d) {
+    FEATURED.forEach(function (d) {
       if (!d.scene) return;
       sceneLabel[d.scene] = d.sceneName || d.scene;
       sceneN[d.scene] = (sceneN[d.scene] || 0) + 1;
@@ -236,7 +238,8 @@
     drawShot();
   }
 
-  function open(i) {
+  function openIn(list, i) {
+    view = list;
     cur = i;
     shot = 0;
     fill();
@@ -363,6 +366,33 @@
       els.forEach(function (el) { el.textContent = "0"; io2.observe(el); });
     }
   })();
+
+  /* ---------------- 更多作品（折叠） ---------------- */
+  var moreGrid = document.getElementById("moreGrid");
+  var moreToggle = document.getElementById("moreToggle");
+
+  function renderMore() {
+    if (!moreGrid) return;
+    if (moreGrid.childElementCount) return;
+    MORE.forEach(function (item, i) {
+      moreGrid.appendChild(cardEl(item, i, MORE));
+    });
+  }
+
+  if (moreToggle && moreGrid) {
+    moreToggle.addEventListener("click", function () {
+      var willOpen = moreGrid.hidden;
+      if (willOpen) renderMore();
+      moreGrid.hidden = !willOpen;
+      moreToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      var label = moreToggle.querySelector("span");
+      if (label) label.textContent = willOpen ? "收起更多作品" : "展开全部作品";
+      if (willOpen) {
+        // 展开后把按钮滚到视口内，避免停在看不见的地方
+        moreGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
 
   /* ---------------- 启动 ---------------- */
   buildFilters();
