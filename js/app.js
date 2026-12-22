@@ -91,9 +91,13 @@
         if (charge > .01) {
           const px = pointer.x - p.x, py = pointer.y - p.y;
           const pd = Math.sqrt(px * px + py * py) || 1;
-          const pull = charge * (.018 + .15 * Math.min(1, pd / 520));
-          nx += px * pull - (py / pd) * (2.2 + 3.6 * charge) * charge;
-          ny += py * pull + (px / pd) * (2.2 + 3.6 * charge) * charge;
+          const gatherRadius = Math.min(360, Math.max(150, Math.min(W, H) * .32));
+          if (pd < gatherRadius) {
+            const reach = Math.sqrt(1 - pd / gatherRadius);
+            const pull = charge * (.028 + .22 * reach);
+            nx += px * pull - (py / pd) * (2.2 + 3.6 * charge) * charge * reach;
+            ny += py * pull + (px / pd) * (2.2 + 3.6 * charge) * charge * reach;
+          }
         }
         if (releaseKick > .01) {
           const rx = p.x - pointer.x, ry = p.y - pointer.y;
@@ -144,6 +148,14 @@
       advance(now - started, true);
       if (held) {
         ctx.save();
+        const gatherRadius = Math.min(360, Math.max(150, Math.min(W, H) * .32));
+        ctx.strokeStyle = "rgba(217, 255, 43, " + (.16 + .2 * holdCharge) + ")";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 7]);
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, gatherRadius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
         ctx.strokeStyle = "rgba(217, 255, 43, " + (.25 + .45 * holdCharge) + ")";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -611,15 +623,31 @@
     ).join("");
 
     const filters = $$("[data-filter]");
+    const searchInput = $("[data-index-search]");
+    const searchCount = $("[data-index-count]");
+    let activeKind = "all";
+
+    function applyIndexFilter() {
+      const q = (searchInput?.value || "").trim().toLowerCase();
+      let shown = 0;
+      $$(".row", projectList).forEach((row) => {
+        const kindOK = activeKind === "all" || row.dataset.kind === activeKind;
+        const qOK = !q || row.textContent.toLowerCase().includes(q);
+        row.hidden = !(kindOK && qOK);
+        if (!row.hidden) shown++;
+      });
+      if (searchCount) searchCount.textContent = String(shown).padStart(2, "0") + " / " + PROJECTS_INDEX.length;
+    }
+
     filters.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const f = btn.dataset.filter;
+        activeKind = btn.dataset.filter;
         filters.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        $$(".row", projectList).forEach((row) => {
-          row.hidden = !(f === "all" || row.dataset.kind === f);
-        });
+        applyIndexFilter();
       });
     });
+    searchInput?.addEventListener("input", applyIndexFilter);
+    applyIndexFilter();
   }
 
   /* ================================================================ 放大层 */
@@ -695,7 +723,7 @@
 
     // 元素进入视口时逐级显现：标题从侧面进，卡片从下方进，数据块轻微放大
     const revealNodes = $$(
-      ".chapter-head, .console__head, .console__body, .feature__copy, .piece, .facts > div, .game, .row, .about__no, .about h2, .about__body, .signal-card"
+      ".chapter-head, .console__head, .console__body, .feature__copy, .piece, .facts > div, .game, .row, .about__no, .about h2, .about__body, .signal-card, .toy, .index-search"
     );
     revealNodes.forEach((el, i) => {
       el.setAttribute("data-reveal", i % 3 === 0 ? "left" : i % 3 === 1 ? "right" : "zoom");
@@ -763,11 +791,165 @@
     update();
   }
 
+  /* ================================================================ 章节里的小机关 */
+
+  function initMagneticType() {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    $$(".chapter-head h2").forEach((h) => {
+      const chars = Array.from(h.textContent.trim());
+      h.textContent = "";
+      chars.forEach((ch) => {
+        const s = document.createElement("span");
+        s.className = "mag-char";
+        s.textContent = ch;
+        h.appendChild(s);
+      });
+      const magHint = document.createElement("span");
+      magHint.className = "mag-hint";
+      magHint.textContent = "MOVE YOUR CURSOR INTO THE TYPE · 把鼠标移进来";
+      h.appendChild(magHint);
+      const spans = $$(".mag-char", h);
+      h.addEventListener("pointermove", (e) => {
+        const hr = h.getBoundingClientRect();
+        spans.forEach((s) => {
+          const cx = hr.left + s.offsetLeft + s.offsetWidth / 2;
+          const cy = hr.top + s.offsetTop + s.offsetHeight / 2;
+          const dx = e.clientX - cx, dy = e.clientY - cy;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 110) {
+            const f = 1 - d / 110;
+            s.style.transform = `translate(${(dx * f * .22).toFixed(1)}px, ${(dy * f * .22).toFixed(1)}px) rotate(${(dx * f * .07).toFixed(1)}deg)`;
+            s.style.color = "var(--lime)";
+          } else {
+            s.style.transform = "";
+            s.style.color = "";
+          }
+        });
+      });
+      h.addEventListener("pointerleave", () => spans.forEach((s) => { s.style.transform = ""; s.style.color = ""; }));
+    });
+  }
+
+  function initSignalTuner() {
+    const root = $("[data-tuner]");
+    if (!root) return;
+    const wave = $("[data-tuner-wave]", root);
+    const input = $("[data-tuner-input]", root);
+    const out = $("[data-tuner-readout]", root);
+    if (!wave || !input) return;
+    const ctx = wave.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, dpr = 1, raf = 0;
+
+    function resize() {
+      const r = wave.getBoundingClientRect();
+      w = Math.max(1, r.width);
+      h = Math.max(1, r.height);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      wave.width = Math.round(w * dpr);
+      wave.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(now) {
+      const v = Number(input.value);
+      const freq = .016 + v * .0009;
+      const amp = 7 + v * .2;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(240,242,236,.12)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+      for (let k = 0; k < 2; k++) {
+        ctx.strokeStyle = k ? "rgba(43,69,255,.95)" : "rgba(217,255,43,.95)";
+        ctx.lineWidth = k ? 1.2 : 1.6;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const env = Math.sin(Math.PI * x / w);
+          const y = h / 2 + Math.sin(x * freq + now * .004 + k * 1.7) * amp * env
+                    + Math.sin(x * freq * 2.3 - now * .003 + k) * amp * .22 * env;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function loop(now) { draw(now); raf = requestAnimationFrame(loop); }
+    function sync() {
+      out.textContent = (Number(input.value) / 100).toFixed(2) + " Hz";
+      if (reduce) draw(0);
+    }
+    input.addEventListener("input", sync);
+    window.addEventListener("resize", () => { cancelAnimationFrame(raf); resize(); draw(0); if (!reduce) raf = requestAnimationFrame(loop); });
+    resize();
+    sync();
+    if (!reduce) raf = requestAnimationFrame(loop);
+  }
+
+  function initScratch() {
+    const root = $("[data-scratch]");
+    if (!root) return;
+    const cv = $("[data-scratch-canvas]", root);
+    const readout = $("[data-scratch-readout]", root);
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    let W = 0, H = 0, DPR = 1, drawing = false, moves = 0;
+
+    function paint() {
+      const r = cv.getBoundingClientRect();
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#0a0d13";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(240,242,236,.09)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 22) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 22) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.fillStyle = "rgba(240,242,236,.42)";
+      ctx.font = "10px monospace";
+      ctx.fillText("SCRATCH AREA · HOLD + MOVE", 16, H - 14);
+    }
+
+    function erase(e) {
+      const r = cv.getBoundingClientRect();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(e.clientX - r.left, e.clientY - r.top, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+      if (++moves % 8 === 0) progress();
+    }
+
+    function progress() {
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      let clear = 0, total = 0;
+      for (let i = 3; i < d.length; i += 64) { total++; if (d[i] < 90) clear++; }
+      const pct = Math.round(clear / total * 100);
+      if (readout) readout.textContent = pct + "%";
+      root.classList.toggle("is-cleared", pct >= 78);
+    }
+
+    cv.addEventListener("pointerdown", (e) => { drawing = true; cv.setPointerCapture(e.pointerId); erase(e); });
+    cv.addEventListener("pointermove", (e) => { if (drawing) erase(e); });
+    const stop = () => { drawing = false; progress(); };
+    cv.addEventListener("pointerup", stop);
+    cv.addEventListener("pointercancel", stop);
+    window.addEventListener("resize", () => { paint(); progress(); });
+    paint();
+  }
+
   /* ================================================================ 初始化 */
 
   initScrollMotion();
   initAmbientField();
   initSignalField();
+  initMagneticType();
+  initSignalTuner();
+  initScratch();
   renderStage(currentProject);
 
   fetch("data/year-rings.json")

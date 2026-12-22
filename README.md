@@ -1,8 +1,17 @@
-# KKLCSL Playground — CHROMATIC SIGNAL LAB（第 13 轮：全页信号观测日志）
+# KKLCSL Playground — CHROMATIC SIGNAL LAB（第 14 轮：可玩信号场）
 
 本地预览：在仓库根目录跑 `python -m http.server 8899`，打开 <http://127.0.0.1:8899/>
 
 第 11 轮起使用「CHROMATIC SIGNAL LAB」：深黑 `#06080a`、主文字 `#f0f2ec`、荧光绿 `#d9ff2b`、钴蓝 `#2b45ff`、次要文字 `#8f98a5`。超轻 Noto Sans SC 大字、等宽微标签、细网格、扫描线、Canvas 生成信号场。旧两版规范只保留作历史记录。
+
+---
+
+## 第 14 轮：可玩信号场 + 局部吸附（2026-12-23）
+
+- 首屏长按吸附从全页改成**局部磁场**：只在光标 150–360px 的虚线圆圈内生效，圈外粒子继续原轨道；蓄力环同步变大。
+- 新添 4 个可玩机关：`SIGNAL TUNER` 拖滑杆改波形/频率；章节标题逐字被鼠标吸引（`mag-char`）；
+  `SCRATCH TO REVEAL` 刮开涂层看字；索引 `SEARCH` 实时搜索 + 分类计数（和原有筛选叠加）。
+- 所有机关在 48/48 reveal 里，prefers-reduced-motion 仍可用（无自动动画）。
 
 ---
 

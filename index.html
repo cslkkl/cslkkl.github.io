@@ -135,6 +135,15 @@
       <p>画布、时间、一次更直接的指认。每件作品都用自己的方式被看见。</p>
     </header>
 
+    <div class="toy tuner" data-tuner>
+      <div class="toy__top"><span class="toy__label">SIGNAL TUNER / 可玩</span><span data-tuner-readout>0.42 Hz</span></div>
+      <canvas class="tuner__wave" data-tuner-wave aria-hidden="true"></canvas>
+      <div class="tuner__row">
+        <label for="tuner-range">拖动，改变信号频率</label>
+        <input id="tuner-range" type="range" min="1" max="100" value="42" data-tuner-input>
+      </div>
+    </div>
+
     <article class="feature feature--imagora" id="w-imagora" aria-labelledby="imagora-title">
       <div class="feature__media">
         <button class="screen__zoom feature__zoom" type="button"
@@ -365,6 +374,15 @@
       <p>两款都是跑在浏览器里的游戏，不用装、不用注册。一款在这页直接发车，一款是单文件 HTML，下载双击即可。</p>
     </header>
 
+    <div class="toy scratch" data-scratch>
+      <div class="toy__top"><span class="toy__label">SCRATCH TO REVEAL / 刮一刮</span><span data-scratch-readout>0%</span></div>
+      <div class="scratch__box">
+        <p class="scratch__secret">别只看。<br>亲手试一下。</p>
+        <p class="scratch__hint">按住鼠标划一划</p>
+        <canvas class="scratch__canvas" data-scratch-canvas aria-hidden="true"></canvas>
+      </div>
+    </div>
+
     <article class="game game--sirocco" id="w-sirocco" aria-labelledby="sirocco-title">
       <div class="game__copy">
         <p class="tag"><span>08</span> SIROCCO 沙脊 <i>个人作品 / 本站可直接试玩</i></p>
@@ -423,6 +441,11 @@
       <button type="button" aria-pressed="false" data-filter="design">商业设计</button>
       <button type="button" aria-pressed="false" data-filter="contrib">开源参与</button>
     </div>
+    <label class="index-search">
+      <span class="index-search__label">SEARCH / 搜索</span>
+      <input type="search" data-index-search placeholder="输入关键词，找项目……" autocomplete="off">
+      <span class="index-search__count" data-index-count>14 / 14</span>
+    </label>
     <div class="rows" data-project-list></div>
   </section>
 
