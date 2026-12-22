@@ -450,20 +450,22 @@
 
   /* ================================================================ 索引 */
 
+  // 按技术密度排序：算法 / AI 系统 → Agent 工具 → 3D 与交互 → 数据 / 视频 → 游戏 → 商业设计
   const PROJECTS_INDEX = [
-    { name: "SIROCCO 沙脊", desc: "莫比斯风 3D 沙漠拉力，四种模式可直接试玩", credit: "个人作品", kind: "own", href: "/sirocco/", cta: "直接试玩", self: true },
-    { name: "双刃战士 · 纵目", desc: "三星堆双人清版，单文件 HTML，断网能打", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/double-blade-zongmu", cta: "查看项目" },
-    { name: "Imagora", desc: "图像生成与画布编排", credit: "参与开发", kind: "contrib", href: "https://github.com/Cogniform/imagora", cta: "查看项目" },
-    { name: "Imagora Desk", desc: "把 Imagora 的画布搬进会话", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/dsh-imagora-desk", cta: "查看项目" },
-    { name: "声之年轮", desc: "用时间组织唱片目录", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/discography-showcase", cta: "查看项目" },
-    { name: "网页标注", desc: "带着页面上下文表达问题", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/dsh-web-annotator", cta: "查看项目" },
-    { name: "CPA 切换器", desc: "把账号管理带回工作区", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/dsh-cpa-switch", cta: "查看项目" },
-    { name: "模型接线板", desc: "每个成员各接一条模型线路", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/dsh-switchboard", cta: "查看项目" },
-    { name: "代码安魂曲", desc: "给 Git 仓库做生命体征诊断，已部署在线可跑", credit: "个人作品", kind: "own", href: "http://110.41.59.97/requiem/", cta: "直接试用" },
-    { name: "mv-code", desc: "一句歌名，画出一支代码 MV", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/mv-code", cta: "查看项目" },
-    { name: "SEC 线索研究", desc: "从 Form D 里挑出值得联系的公司", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/us-funding-lead-research", cta: "查看项目" },
-    { name: "BuddyKey", desc: "多账号额度切成具名 API Key", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/cpa-Buddykey", cta: "查看项目" },
-    { name: "WorkBuddy Bridge", desc: "额度与模型档位信息改进", credit: "上游贡献", kind: "contrib", href: "https://github.com/dsh-plugin-lab/dsh-workbuddy-bridge/pull/3", cta: "查看贡献" },
+    { name: "代码安魂曲", desc: "六维健康分全由确定性算法算出，AI 写成交接单，在线可跑", credit: "个人作品", kind: "own", href: "http://110.41.59.97/requiem/", cta: "直接试用" },
+    { name: "Imagora", desc: "AI 生图工作台：提示词、参考图与结果，在同一张无限画布编排", credit: "参与开发", kind: "contrib", href: "https://github.com/Cogniform/imagora", cta: "查看项目" },
+    { name: "模型接线板", desc: "给每个子智能体逐人指定模型，热生效，不用重启", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/dsh-switchboard", cta: "查看项目" },
+    { name: "Imagora Desk", desc: "把 AI 画布搬进 DeepSeek Harness：连线即参考关系", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/dsh-imagora-desk", cta: "查看项目" },
+    { name: "SIROCCO 沙脊", desc: "纸墨风 3D 沙漠拉力：4 张手工地图、4 种模式，浏览器直接开", credit: "个人作品", kind: "own", href: "/sirocco/", cta: "直接试玩", self: true },
+    { name: "网页标注", desc: "在真实网页上框选批注，生成结构化上下文", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/dsh-web-annotator", cta: "查看项目" },
+    { name: "CPA 切换器", desc: "多账号的余额、签到与切换，在 DSH 里一键完成", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/dsh-cpa-switch", cta: "查看项目" },
+    { name: "声之年轮", desc: "16 张专辑一年一圈的年轮可视化，真实数据可点选", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/discography-showcase", cta: "查看项目" },
+    { name: "mv-code", desc: "一句歌名，用代码画出一支 MV，HyperFrames 渲染成片", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/mv-code", cta: "查看项目" },
+    { name: "双刃战士 · 纵目", desc: "三星堆双人清版，单文件 HTML，零依赖，断网能打", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/double-blade-zongmu", cta: "查看项目" },
+    { name: "SEC 线索研究", desc: "Form D 全量数据三层过滤、域名探测、打分排序", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/us-funding-lead-research", cta: "查看项目" },
+    { name: "BuddyKey", desc: "多账号积分池做成具名 API Key 的本地网关，OpenAI 兼容", credit: "个人作品", kind: "own", href: "https://github.com/cslkkl/cpa-Buddykey", cta: "查看项目" },
+    { name: "WorkBuddy Bridge", desc: "把 WorkBuddy 桌面 App 的模型接进 DSH，零配置直接用", credit: "上游贡献", kind: "contrib", href: "https://github.com/dsh-plugin-lab/dsh-workbuddy-bridge/pull/3", cta: "查看贡献" },
+    { name: "KKL DESIGN · 商业设计代表作", desc: "18 件精选 / 55 件已交付 · 纸品、空间、屏幕、网页 4 大工艺链；从名片到空间墙，每一件都按 300 DPI 印刷标准做到能上机", credit: "商业接单", kind: "design", href: "portfolio/", cta: "看作品集", self: true },
   ];
 
   const projectList = $("[data-project-list]");

@@ -1,8 +1,17 @@
-# KKLCSL Playground — CHROMATIC SIGNAL LAB（第 11 轮：生成艺术现场 + 全屏滚动动效）
+# KKLCSL Playground — CHROMATIC SIGNAL LAB（第 12 轮：索引重排 + 商业设计代表作）
 
 本地预览：在仓库根目录跑 `python -m http.server 8899`，打开 <http://127.0.0.1:8899/>
 
 第 11 轮起使用「CHROMATIC SIGNAL LAB」：深黑 `#06080a`、主文字 `#f0f2ec`、荧光绿 `#d9ff2b`、钴蓝 `#2b45ff`、次要文字 `#8f98a5`。超轻 Noto Sans SC 大字、等宽微标签、细网格、扫描线、Canvas 生成信号场。旧两版规范只保留作历史记录。
+
+---
+
+## 第 12 轮：索引按技术含量重排 + 加商业设计代表作（2026-12-23）
+
+`PROJECTS_INDEX` 重新排序：代码安魂曲 → Imagora → 模型接线板 → Imagora Desk → SIROCCO → 网页标注 →
+CPA 切换器 → 声之年轮 → mv-code → 双刃战士 → SEC 线索研究 → BuddyKey → WorkBuddy Bridge → KKL DESIGN。
+新增第 14 行「KKL DESIGN · 商业设计代表作」（`kind: design`，跳 `portfolio/`）并新增「商业设计」筛选项；
+desc 用真实交付数据：18 件精选 / 55 件已交付 / 4 大工艺链 / 300 DPI 印刷标准。
 
 ---
 

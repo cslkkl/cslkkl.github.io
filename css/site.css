@@ -493,6 +493,10 @@ html.has-motion [data-parallax] { will-change: transform; }
 .row:hover .row__desc, .row:hover .row__credit { color: #1a2000; }
 .row__credit { font-family: var(--mono); font-size: 10px; color: var(--muted); }
 .row__go { justify-self: end; font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+.row[data-kind="design"] .row__name,
+.row[data-kind="design"] .row__credit { color: var(--lime); }
+.row[data-kind="design"]:hover .row__name,
+.row[data-kind="design"]:hover .row__credit { color: var(--bg); }
 
 /* ================================================================ 05 关于 */
 
