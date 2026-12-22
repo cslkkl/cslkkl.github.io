@@ -25,7 +25,7 @@
   --line: #c7c2b2;
 
   --pad: 56px;
-  --max: 1480px;
+  --max: 100vw;
   --shell: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: "KKLSans", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
@@ -250,7 +250,7 @@ main[id] { scroll-margin-top: 80px; }
 }
 
 .hero h1 {
-  font-size: clamp(56px, 8.5vw, 132px);
+  font-size: clamp(56px, 8.5vw, 220px);
   font-weight: 900;
   line-height: 0.92;
   letter-spacing: -0.055em;
@@ -282,7 +282,7 @@ main[id] { scroll-margin-top: 80px; }
 .film__item img {
   width: auto;
   max-width: 100%;
-  height: clamp(200px, 21vw, 300px);
+  height: clamp(200px, 21vw, 500px);
   object-fit: contain;
   border: 2px solid var(--ink);
   background: var(--paper-2);
@@ -379,7 +379,7 @@ main[id] { scroll-margin-top: 80px; }
 }
 .tape__row div:first-child { padding-left: 0; border-left: 0; }
 .tape__row b {
-  font-size: clamp(42px, 5.4vw, 76px);
+  font-size: clamp(42px, 5.4vw, 140px);
   font-weight: 900;
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -420,7 +420,7 @@ main { counter-reset: sec; }
   line-height: 1.4;
 }
 .sec__head h2 {
-  font-size: clamp(56px, 9.4vw, 136px);
+  font-size: clamp(56px, 9.4vw, 220px);
   font-weight: 900;
   line-height: 0.88;
   letter-spacing: -0.045em;
@@ -559,7 +559,7 @@ main { counter-reset: sec; }
 }
 .card__t {
   display: block;
-  font-size: clamp(18px, 1.55vw, 22px);
+  font-size: clamp(18px, 1.55vw, 32px);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -595,7 +595,7 @@ main { counter-reset: sec; }
 .card__frame.is-fit { padding: 12px; }
 .card__frame.is-fit img { width: 100%; }
 .card.is-tall { break-inside: avoid; }
-.card.is-tall .card__t { font-size: clamp(18px, 1.5vw, 21px); }
+.card.is-tall .card__t { font-size: clamp(18px, 1.5vw, 32px); }
 .card.is-wide { column-span: all; }
 .card.is-wide .card__frame img { width: auto; max-width: 100%; max-height: 560px; align-self: center; }
 
@@ -657,7 +657,7 @@ main { counter-reset: sec; }
 .cell__idx {
   display: block;
   margin-bottom: 22px;
-  font-size: clamp(44px, 5.2vw, 72px);
+  font-size: clamp(44px, 5.2vw, 100px);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.04em;
@@ -671,7 +671,7 @@ main { counter-reset: sec; }
   padding-bottom: 12px;
   margin-bottom: 14px;
   border-bottom: 2px solid currentColor;
-  font-size: clamp(30px, 3.3vw, 46px);
+  font-size: clamp(30px, 3.3vw, 64px);
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -725,7 +725,7 @@ main { counter-reset: sec; }
 .cell__spec div { display: block; }
 .cell__spec b {
   display: block;
-  font-size: clamp(30px, 3vw, 44px);
+  font-size: clamp(30px, 3vw, 64px);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -767,7 +767,7 @@ main { counter-reset: sec; }
 .steps__n {
   display: block;
   margin-bottom: 20px;
-  font-size: clamp(34px, 4vw, 56px);
+  font-size: clamp(34px, 4vw, 80px);
   font-weight: 900;
   line-height: 0.85;
   letter-spacing: -0.03em;
@@ -799,7 +799,7 @@ main { counter-reset: sec; }
 .contact__r { grid-column: 7 / 13; }
 .contact h2 {
   margin-bottom: 20px;
-  font-size: clamp(44px, 6.2vw, 102px);
+  font-size: clamp(44px, 6.2vw, 150px);
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.045em;
@@ -825,7 +825,7 @@ main { counter-reset: sec; }
 }
 .phone:hover { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
 .phone__num {
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: clamp(32px, 4vw, 80px);
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.01em;
