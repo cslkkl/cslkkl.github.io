@@ -44,13 +44,13 @@
 
     function makeParticle() {
       const c = colors[Math.floor(Math.random() * colors.length)];
-      const inCore = Math.random() < .52;
+      const inOrbit = Math.random() < .82;
       let px, py;
-      if (inCore) {
+      if (inOrbit) {
         const ang = Math.random() * Math.PI * 2;
-        const rr = Math.sqrt(Math.random()) * Math.min(W, H) * .48;
+        const rr = Math.sqrt(Math.random()) * Math.max(W, H) * .52;
         px = W * .63 + Math.cos(ang) * rr;
-        py = H * .49 + Math.sin(ang) * rr * .72;
+        py = H * .49 + Math.sin(ang) * rr * .41;
       } else {
         px = W * (.18 + Math.random() * .82);
         py = H * Math.random();
@@ -68,7 +68,7 @@
     }
 
     function seedField() {
-      const count = Math.min(2400, Math.max(520, Math.round(W * H / 420)));
+      const count = Math.min(4000, Math.max(760, Math.round(W * H / 300)));
       particles = Array.from({ length: count }, makeParticle);
     }
 
