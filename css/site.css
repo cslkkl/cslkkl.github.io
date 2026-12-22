@@ -213,6 +213,9 @@ button { border: 0; background: none; cursor: pointer; }
 .arrow-link:hover { background: var(--lime); color: var(--bg); }
 .hero__hint { position: absolute; top: 74px; right: var(--pad); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
 .hero__hint [data-signal-time] { color: var(--lime); }
+.hero { cursor: crosshair; }
+.hero.is-gathering { cursor: grabbing; }
+.hero.is-gathering .hero__hint [data-signal-hint] { color: var(--lime); }
 
 /* ================================================================ 卷首信号索引 */
 

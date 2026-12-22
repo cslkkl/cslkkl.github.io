@@ -26,6 +26,10 @@
     let pointer = { x: -9999, y: -9999, hp: 0 };
     let started = performance.now();
     const clock = $("[data-signal-time]");
+    const hint = $("[data-signal-hint]");
+    let held = false;
+    let holdCharge = 0;
+    let releaseKick = 0;
 
     function fieldAngle(x, y, t) {
       const cx = W * .63, cy = H * .49;
@@ -77,11 +81,26 @@
         ctx.fillStyle = "rgba(6, 8, 10, .065)";
         ctx.fillRect(0, 0, W, H);
       }
+      if (held) holdCharge = Math.min(1, holdCharge + .018);
+      const charge = held ? holdCharge : 0;
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         const a = fieldAngle(p.x, p.y, t);
-        const nx = p.x + Math.cos(a) * p.v;
-        const ny = p.y + Math.sin(a) * p.v;
+        let nx = p.x + Math.cos(a) * p.v;
+        let ny = p.y + Math.sin(a) * p.v;
+        if (charge > .01) {
+          const px = pointer.x - p.x, py = pointer.y - p.y;
+          const pd = Math.sqrt(px * px + py * py) || 1;
+          const pull = charge * (.018 + .15 * Math.min(1, pd / 520));
+          nx += px * pull - (py / pd) * (2.2 + 3.6 * charge) * charge;
+          ny += py * pull + (px / pd) * (2.2 + 3.6 * charge) * charge;
+        }
+        if (releaseKick > .01) {
+          const rx = p.x - pointer.x, ry = p.y - pointer.y;
+          const rd = Math.sqrt(rx * rx + ry * ry) || 1;
+          nx += (rx / rd) * releaseKick * 14;
+          ny += (ry / rd) * releaseKick * 14;
+        }
         if (paint) {
           ctx.strokeStyle = "rgba(" + p.rgb + "," + p.a + ")";
           ctx.lineWidth = p.w;
@@ -90,11 +109,13 @@
           ctx.lineTo(nx, ny);
           ctx.stroke();
         }
-        p.x = nx; p.y = ny; p.age++;
-        if (p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) {
+        p.x = nx; p.y = ny;
+        if (!held) p.age++;
+        if (!held && (p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20)) {
           particles[i] = makeParticle();
         }
       }
+      if (!held && releaseKick > .01) releaseKick *= .88;
       if (pointer.hp > 0) pointer.hp--;
     }
 
@@ -121,6 +142,25 @@
     function loop(now) {
       if (reduce) return;
       advance(now - started, true);
+      if (held) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(217, 255, 43, " + (.25 + .45 * holdCharge) + ")";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 18 + 36 * holdCharge, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(217, 255, 43, " + (.5 + .4 * holdCharge) + ")";
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 2.5 + 2.5 * holdCharge, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      if (hint) {
+        const text = held
+          ? "GATHERING " + String(Math.round(holdCharge * 100)).padStart(2, "0") + "%"
+          : "MOVE TO DISTURB · HOLD TO GATHER";
+        if (hint.textContent !== text) hint.textContent = text;
+      }
       if (clock) {
         const s = Math.floor((now - started) / 1000);
         clock.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(v => String(v).padStart(2, "0")).join(":");
@@ -135,9 +175,32 @@
         const r = canvas.getBoundingClientRect();
         pointer.x = e.clientX - r.left;
         pointer.y = e.clientY - r.top;
-        pointer.hp = 22;
+        if (!held) pointer.hp = 22;
       });
-      hero.addEventListener("pointerleave", () => { pointer.hp = 0; });
+      hero.addEventListener("pointerleave", () => { if (!held) pointer.hp = 0; });
+      hero.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || e.target.closest("a,button")) return;
+        const r = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - r.left;
+        pointer.y = e.clientY - r.top;
+        pointer.hp = 0;
+        held = true;
+        holdCharge = 0;
+        hero.classList.add("is-gathering");
+        if (hero.setPointerCapture) {
+          try { hero.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      const endGather = () => {
+        if (!held) return;
+        held = false;
+        if (holdCharge > .08) releaseKick = Math.max(releaseKick, holdCharge);
+        holdCharge = 0;
+        hero.classList.remove("is-gathering");
+      };
+      hero.addEventListener("pointerup", endGather);
+      hero.addEventListener("pointercancel", endGather);
+      window.addEventListener("blur", endGather);
     }
     window.addEventListener("resize", () => {
       cancelAnimationFrame(raf);
