@@ -44,9 +44,20 @@
 
     function makeParticle() {
       const c = colors[Math.floor(Math.random() * colors.length)];
+      const inCore = Math.random() < .52;
+      let px, py;
+      if (inCore) {
+        const ang = Math.random() * Math.PI * 2;
+        const rr = Math.sqrt(Math.random()) * Math.min(W, H) * .48;
+        px = W * .63 + Math.cos(ang) * rr;
+        py = H * .49 + Math.sin(ang) * rr * .72;
+      } else {
+        px = W * (.18 + Math.random() * .82);
+        py = H * Math.random();
+      }
       return {
-        x: W * (.18 + Math.random() * .82),
-        y: H * Math.random(),
+        x: px,
+        y: py,
         v: .55 + Math.random() * 1.5,
         life: 160 + Math.random() * 360,
         age: Math.random() * 200,
@@ -57,7 +68,7 @@
     }
 
     function seedField() {
-      const count = Math.min(900, Math.max(260, Math.round(W * H / 1250)));
+      const count = Math.min(2400, Math.max(520, Math.round(W * H / 420)));
       particles = Array.from({ length: count }, makeParticle);
     }
 
@@ -82,8 +93,6 @@
         p.x = nx; p.y = ny; p.age++;
         if (p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) {
           particles[i] = makeParticle();
-          particles[i].x = W * (.28 + Math.random() * .72);
-          particles[i].y = H * Math.random();
         }
       }
       if (pointer.hp > 0) pointer.hp--;
@@ -92,7 +101,7 @@
     function drawStatic() {
       ctx.fillStyle = "#06080a";
       ctx.fillRect(0, 0, W, H);
-      for (let i = 0; i < 110; i++) advance(0, true);
+      for (let i = 0; i < 70; i++) advance(0, true);
     }
 
     function resize() {
