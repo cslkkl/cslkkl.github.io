@@ -1,14 +1,11 @@
-/* KKLCSL Playground — Neumorphism 交互层
-   保留真实功能：真实年轮数据（16 专辑）、真实截图、标注可输入演示、CPA 三档切换。
-   交互规则照抄样稿：hover 阴影缩小、active 转 inset、分段选中凹陷、
-   输入 focus 内凹变浅、全站 300ms ease-in-out、reduced-motion 关闭动画。 */
+/* KKLCSL Playground 2026 · 实验工坊的现场索引
+   真实交互：首屏四态、16 张专辑年轮、网页标注本地演示、CPA 三档演示、项目索引筛选、放大层。 */
 
 (() => {
   "use strict";
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let RINGS = [];
 
@@ -16,8 +13,6 @@
 
   const stage = $("[data-stage]");
   const projectButtons = $$("[data-k]");
-  // 首屏默认是 Imagora：首屏往下第一段就是作品区，那里已经是一张纵向排列的
-  // 画布截图；把刻度盘留成第二个可点态，避免首屏和正文都以年轮开场。
   let currentProject = "imagora";
 
   const SHOTS = {
@@ -46,24 +41,22 @@
 
   /* --- 首屏年轮：16 条真实凹槽 --- */
   function renderDial(rings) {
+    if (!rings.length) {
+      stage.innerHTML = '<div class="stage-empty">年轮数据未载入，其余作品仍可查看。</div>';
+      return;
+    }
+
     const dial = document.createElement("div");
     dial.className = "dial";
     dial.setAttribute("role", "group");
     dial.setAttribute("aria-label", "声之年轮：一张专辑一圈，可点选");
 
-    // 从外到内排列，凹槽间距按专辑数量均分
     const sorted = rings.slice().sort((a, b) => a.ring.r - b.ring.r);
     const OUTER = 7;
-    // 中央圆盘占 inset 45%，凹槽收在它外面，选中态才看得见
     const INNER = 30;
     const step = sorted.length > 1 ? (INNER - OUTER) / (sorted.length - 1) : 0;
 
-    // DOM 顺序必须"由外到内"：后插入的圆更小、盖在上层，
-    // 这样点击某个半径时命中的正好是那条凹槽，而不是最外圈整盘。
-    sorted
-      .slice()
-      .reverse()
-      .forEach((ring, i) => {
+    sorted.slice().reverse().forEach((ring, i) => {
       const g = document.createElement("div");
       g.className = "dial__groove";
       g.style.inset = `${(OUTER + step * i).toFixed(2)}%`;
@@ -77,7 +70,7 @@
 
     const center = document.createElement("div");
     center.className = "dial__center";
-    center.innerHTML = `<strong data-dial-year>2000</strong><span data-dial-label>Jay · 10 首</span>`;
+    center.innerHTML = '<strong data-dial-year>2000</strong><span data-dial-label>Jay · 10 首</span>';
     dial.appendChild(center);
 
     stage.innerHTML = "";
@@ -96,29 +89,24 @@
       labelEl.textContent = `${picked.album} · ${picked.tracks} 首`;
     }
 
-    // 凹槽是同心圆，靠 DOM 层叠判断会有 ±1 圈的误差；
-    // 这里直接按「指针到圆心的半径」找最近的那条凹槽，点哪圈就是哪圈。
     dial.addEventListener("click", (e) => {
+      if (e.target.closest(".dial__center")) return;
       const rect = dial.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
-      const radiusPct = (dist / (rect.width / 2)) * 50; // 0 = 圆心, 50 = 外缘
-
-      const grooves = $$(".dial__groove", dial);
+      const radiusPct = (dist / (rect.width / 2)) * 50;
       let best = null;
       let bestDelta = Infinity;
-      grooves.forEach((g) => {
+      $$(".dial__groove", dial).forEach((g) => {
         const inset = parseFloat(g.style.inset);
-        const grooveRadius = 50 - inset; // 该圈半径（百分比）
+        const grooveRadius = 50 - inset;
         const delta = Math.abs(grooveRadius - radiusPct);
-        if (delta < bestDelta) {
-          bestDelta = delta;
-          best = g;
-        }
+        if (delta < bestDelta) { bestDelta = delta; best = g; }
       });
       if (best) select(best.dataset.id);
     });
+
     dial.addEventListener("keydown", (e) => {
       if (!["Enter", " ", "Spacebar"].includes(e.key)) return;
       const g = e.target.closest(".dial__groove");
@@ -127,35 +115,28 @@
       select(g.dataset.id);
     });
 
-    // 默认选中最早一张
     if (sorted.length) select(sorted[0].id);
   }
 
   function renderShot(key) {
     const shot = SHOTS[key];
+    if (!shot) return;
 
-    // 截图 + 下方凹陷信息条：让非年轮状态的右栏与年轮刻度盘重量一致，
-    // 同时补上首屏缺的项目入口
-    const stack = document.createElement("div");
-    stack.className = "stage__stack";
-    stack.innerHTML = `
-      <div class="screen">
-        <button class="screen__zoom" type="button" data-zoom="${shot.src}" data-zoom-alt="${shot.alt}"
+    stage.innerHTML = `
+      <figure class="stage-card">
+        <button class="screen__zoom stage-card__zoom" type="button"
+                data-zoom="${shot.src}" data-zoom-alt="${shot.alt}"
                 aria-label="放大查看：${shot.alt}">
           <img src="${shot.src}" alt="${shot.alt}">
         </button>
-      </div>
-      <div class="stage-info">
-        <div class="stage-info__text">
-          <span class="stage-info__name">${shot.name}</span>
-          <span class="stage-info__note">${shot.note}</span>
-        </div>
-        <a class="btn btn--sm" href="${shot.href}" target="_blank" rel="noopener">查看项目</a>
-      </div>`;
+        <figcaption class="stage-card__cap">
+          <span class="stage-card__name">${shot.name}</span>
+          <span class="stage-card__note">${shot.note}</span>
+          <a class="stage-card__link" href="${shot.href}" target="_blank" rel="noopener">查看项目 ↗</a>
+        </figcaption>
+      </figure>`;
 
-    stage.innerHTML = "";
-    stage.appendChild(stack);
-    bindZoom($(".screen__zoom", stack));
+    bindZoom($(".screen__zoom", stage));
   }
 
   function renderStage(key) {
@@ -173,25 +154,20 @@
     });
   });
 
-  /* ================================================================ 小刻度盘（相邻三年） */
+  /* ================================================================ 小刻度盘（相邻年份） */
 
   let miniIndex = 0;
+  const miniHost = $("[data-minidial]");
 
   function renderMinidial() {
-    const host = $("[data-minidial]");
-    if (!host || !RINGS.length) return;
+    if (!miniHost || !RINGS.length) return;
 
-    // 每次显示当前年份及其前后各一张，共三条凹槽
-    const windowRings = [
-      RINGS[Math.max(0, miniIndex - 1)],
-      RINGS[miniIndex],
-      RINGS[Math.min(RINGS.length - 1, miniIndex + 1)],
-    ];
-
-    host.innerHTML = "";
-    // 外层=较早，内层=较晚；三条凹槽按 8/24/40% 由外到内
+    const start = Math.max(0, Math.min(miniIndex - 1, RINGS.length - 3));
+    const shown = RINGS.slice(start, start + 3);
     const insets = [8, 24, 40];
-    windowRings.forEach((ring, i) => {
+
+    miniHost.innerHTML = "";
+    shown.forEach((ring, i) => {
       const g = document.createElement("div");
       g.className = "minidial__groove";
       g.style.inset = `${insets[i]}%`;
@@ -200,36 +176,38 @@
       g.setAttribute("tabindex", "0");
       g.setAttribute("aria-pressed", String(ring.id === RINGS[miniIndex].id));
       g.setAttribute("aria-label", `${ring.year} 年 ${ring.album}，${ring.tracks} 首`);
-      host.appendChild(g);
+      miniHost.appendChild(g);
     });
 
     const center = document.createElement("div");
     center.className = "minidial__center";
     const cur = RINGS[miniIndex];
     center.innerHTML = `<strong>${cur.year}</strong><span>${cur.album}</span>`;
-    host.appendChild(center);
+    miniHost.appendChild(center);
 
     $("[data-mini-year]").textContent = String(cur.year);
     $("[data-mini-album]").textContent = cur.album;
     $("[data-mini-tracks]").textContent = String(cur.tracks);
+  }
 
-    const pick = (id) => {
-      const idx = RINGS.findIndex((r) => r.id === id);
-      if (idx < 0) return;
-      miniIndex = idx;
-      renderMinidial();
-    };
+  function pickMini(id) {
+    const idx = RINGS.findIndex((r) => r.id === id);
+    if (idx < 0) return;
+    miniIndex = idx;
+    renderMinidial();
+  }
 
-    host.addEventListener("click", (e) => {
+  if (miniHost) {
+    miniHost.addEventListener("click", (e) => {
       const g = e.target.closest(".minidial__groove");
-      if (g) pick(g.dataset.id);
+      if (g) pickMini(g.dataset.id);
     });
-    host.addEventListener("keydown", (e) => {
+    miniHost.addEventListener("keydown", (e) => {
       if (!["Enter", " ", "Spacebar"].includes(e.key)) return;
       const g = e.target.closest(".minidial__groove");
       if (!g) return;
       e.preventDefault();
-      pick(g.dataset.id);
+      pickMini(g.dataset.id);
     });
   }
 
@@ -352,14 +330,14 @@
 
   const projectList = $("[data-project-list]");
   if (projectList) {
-    projectList.innerHTML = PROJECTS_INDEX.map(
-      (p) => `
-      <div class="row" data-kind="${p.kind}">
-        <strong>${p.name}</strong>
-        <span>${p.desc}</span>
-        <span class="credit">${p.credit}</span>
-        <a class="btn btn--sm" href="${p.href}"${p.self ? "" : " target=\"_blank\" rel=\"noopener\""}>${p.cta}</a>
-      </div>`
+    projectList.innerHTML = PROJECTS_INDEX.map((p, i) => `
+      <a class="row" data-kind="${p.kind}" href="${p.href}"${p.self ? "" : ' target="_blank" rel="noopener"'}>
+        <span class="row__no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+        <strong class="row__name">${p.name}</strong>
+        <span class="row__desc">${p.desc}</span>
+        <span class="row__credit">${p.credit}</span>
+        <span class="row__go">${p.cta} <span aria-hidden="true">↗</span></span>
+      </a>`
     ).join("");
 
     const filters = $$("[data-filter]");
@@ -374,7 +352,7 @@
     });
   }
 
-  /* ================================================================ 放大层（无位移） */
+  /* ================================================================ 放大层 */
 
   const lightbox = $("[data-lightbox]");
   const lbImg = $("[data-lightbox-img]");
@@ -411,9 +389,7 @@
     lightbox.hidden = true;
     document.body.style.overflow = "";
     document.removeEventListener("keydown", onKey);
-    if (lastFocused && typeof lastFocused.focus === "function") {
-      lastFocused.focus({ preventScroll: true });
-    }
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus({ preventScroll: true });
   }
 
   function bindZoom(el) {
@@ -429,14 +405,10 @@
   }
 
   $$("[data-zoom]").forEach(bindZoom);
-  lightbox?.querySelectorAll("[data-lightbox-close]").forEach((el) => {
-    el.addEventListener("click", closeLightbox);
-  });
+  lightbox?.querySelectorAll("[data-lightbox-close]").forEach((el) => el.addEventListener("click", closeLightbox));
 
   /* ================================================================ 初始化 */
 
-  // 首屏默认态不是年轮，所以先把舞台画出来，别等 JSON 回来才有东西看；
-  // 年轮数据到了再补刻度盘与下方小刻度盘。
   renderStage(currentProject);
 
   fetch("data/year-rings.json")
@@ -444,15 +416,12 @@
     .then((data) => {
       RINGS = data.rings || [];
       renderMinidial();
-      // 用户此刻若仍停在年轮态，用真实数据重画一次
       if (currentProject === "rings") renderStage(currentProject);
-      bindZoom($(".screen__zoom"));
     })
     .catch(() => {
-      // 数据失败也要可读：年轮态给出说明，其余作品仍可查看
       $("[data-mini-album]").textContent = "未载入";
       if (currentProject === "rings") {
-        stage.innerHTML = `<div class="screen"><div class="note">年轮数据未载入，其余作品仍可查看。</div></div>`;
+        stage.innerHTML = '<div class="stage-empty">年轮数据未载入，其余作品仍可查看。</div>';
       }
     });
 })();

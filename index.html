@@ -6,396 +6,387 @@
 <title>KKLCSL · 把想法，运行起来。</title>
 <meta name="description" content="KKLCSL 的作品现场：可以直接开一把的浏览器游戏，在线可跑的代码安魂曲，以及 Imagora、声之年轮、网页标注与 CPA 切换器。">
 <link rel="canonical" href="https://toolboxonline.online/">
-<meta name="theme-color" content="#e0e5ec">
+<meta name="theme-color" content="#1646ff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolboxonline.online/">
 <meta property="og:title" content="KKLCSL · 把想法，运行起来。">
-<meta property="og:description" content="可以直接开一把的浏览器游戏，在线可跑的代码安魂曲，以及 Imagora、声之年轮、网页标注与 CPA 切换器。">
+<meta property="og:description" content="一个持续实验的个人作品集，也是一座开放的数字工坊。">
 <meta property="og:image" content="https://toolboxonline.online/assets/sirocco.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/site.css">
+<script src="js/app.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#work">跳到主要内容</a>
-<div class="wrap">
 
-  <nav aria-label="主导航">
-    <div class="brand">KKLCSL<em>PLAYGROUND</em></div>
-    <div class="navlinks">
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="brand" href="#top" aria-label="KKLCSL 首页">KKLCSL<small>Playground / 2026</small></a>
+    <nav class="site-nav" aria-label="主导航">
       <a href="#work">作品</a>
       <a href="#tools">工具</a>
       <a href="#play">试玩</a>
       <a href="portfolio/">设计</a>
       <a href="#index">索引</a>
+    </nav>
+    <a class="site-header__git" href="https://github.com/cslkkl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= 首屏 ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="hero__kicker">KKLCSL / PLAYGROUND 2026</p>
+      <h1 id="hero-title">把想法，<br>运行起来。</h1>
+      <p class="hero__lede">一个持续实验的个人作品集，<br>也是一座开放的数字工坊。</p>
+      <div class="hero__links">
+        <a class="arrow-link" href="#work">查看全部作品 <span aria-hidden="true">↘</span></a>
+        <a class="arrow-link" href="#about">关于我 <span aria-hidden="true">↘</span></a>
+      </div>
     </div>
+
+    <div class="hero__deck">
+      <div class="tabs" role="group" aria-label="切换首屏项目">
+        <button type="button" aria-pressed="true" data-k="imagora">IMAGORA</button>
+        <button type="button" aria-pressed="false" data-k="rings">声之年轮</button>
+        <button type="button" aria-pressed="false" data-k="annotator">网页标注</button>
+        <button type="button" aria-pressed="false" data-k="cpa">CPA 切换器</button>
+      </div>
+      <div class="stage" data-stage aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= 卷首索引 ================= -->
+  <nav class="toc" aria-label="作品快速索引">
+    <a href="#w-imagora"><b>01</b><span>IMAGORA</span></a>
+    <a href="#w-rings"><b>02</b><span>声之年轮</span></a>
+    <a href="#w-annotator"><b>03</b><span>网页标注</span></a>
+    <a href="#w-cpa"><b>04</b><span>CPA 切换器</span></a>
+    <a href="#w-switchboard"><b>05</b><span>模型接线板</span></a>
+    <a href="#w-desk"><b>06</b><span>IMAGORA DESK</span></a>
+    <a href="#w-requiem"><b>07</b><span>代码安魂曲</span></a>
+    <a href="#w-sirocco"><b>08</b><span>SIROCCO 沙脊</span></a>
+    <a href="#w-zongmu"><b>09</b><span>双刃战士</span></a>
   </nav>
 
-  <main id="top">
-
-    <!-- ================= 首屏 ================= -->
-    <header class="hero">
-      <div>
-        <h1>把想法，<b>运行起来。</b></h1>
-        <p>工具、图像、音乐。它们不该只剩一段说明，这里可以真的试一下。</p>
-        <a class="btn btn--primary" href="#work">看看作品</a>
-      </div>
-
-      <div>
-        <div class="stage" data-stage aria-live="polite">
-          <!-- 由 JS 按当前项目渲染：年轮刻度盘 / 真实界面截图 -->
-        </div>
-
-        <div class="stage-meta">
-          <div class="segment" role="group" aria-label="切换首屏项目">
-            <button type="button" aria-pressed="true" data-k="imagora">Imagora</button>
-            <button type="button" aria-pressed="false" data-k="rings">声之年轮</button>
-            <button type="button" aria-pressed="false" data-k="annotator">网页标注</button>
-            <button type="button" aria-pressed="false" data-k="cpa">CPA</button>
-          </div>
-        </div>
-      </div>
+  <!-- ================= 01 作品 ================= -->
+  <section class="chapter chapter--work" id="work" aria-labelledby="work-title">
+    <header class="chapter-head">
+      <span class="chapter-head__no" aria-hidden="true">01</span>
+      <h2 id="work-title">想法有了形状。</h2>
+      <p>画布、时间、一次更直接的指认。每件作品都用自己的方式被看见。</p>
     </header>
 
-    <!-- ================= 商业设计作品集入口 ================= -->
-    <section aria-labelledby="design-title">
-      <a class="designentry" href="portfolio/">
-        <span>
-          <small>商业设计 · 20 个已交付案例</small>
-          <b id="design-title">名片、菜单、展架、会刊、空间墙、电商图。</b>
-          <i>每一件都带成品尺寸、出血与分辨率，点开看规格</i>
-        </span>
-        <span class="designentry__go">进入作品集 →</span>
-      </a>
-    </section>
-
-    <!-- ================= 作品 ================= -->
-    <section id="work" aria-labelledby="work-title">
-      <div class="head">
-        <h2 id="work-title">想法有了形状。</h2>
-        <p>画布、时间、一次更直接的指认。每件作品用它自己的方式被看见。</p>
+    <article class="feature feature--imagora" id="w-imagora" aria-labelledby="imagora-title">
+      <div class="feature__media">
+        <button class="screen__zoom feature__zoom" type="button"
+                data-zoom="assets/imagora-main.png"
+                data-zoom-alt="Imagora 的无限画布：提示词卡片、图片组与连线"
+                aria-label="放大查看 Imagora 的无限画布">
+          <img src="assets/imagora-main.png" alt="Imagora 无限画布真实界面：提示词卡片、图片组与连线" width="2448" height="1066" loading="eager" decoding="async">
+        </button>
       </div>
-
-      <article class="imagora">
-        <div class="screen">
-          <button class="screen__zoom" type="button"
-                  data-zoom="assets/imagora-main.png"
-                  data-zoom-alt="Imagora 的无限画布：提示词卡片、图片组与连线"
-                  aria-label="放大查看 Imagora 的无限画布">
-            <img src="assets/imagora-main.png" alt="Imagora 无限画布真实界面：提示词卡片、图片组与连线">
-          </button>
+      <div class="feature__copy">
+        <p class="tag"><span>01</span> IMAGORA <i>参与开发 / 前端</i></p>
+        <h3 id="imagora-title">把生成过程，<br>放在一张画布上。</h3>
+        <p>提示词、参考图与结果有了位置关系。先看懂流程，再决定要不要展开细节。</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://github.com/Cogniform/imagora" target="_blank" rel="noopener">了解 Imagora <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="copy">
-          <div class="roleline">IMAGORA · 参与开发 / 前端</div>
-          <h3>把生成过程，放在一张画布上。</h3>
-          <p>提示词、参考图与结果有了位置关系。先看懂流程，再决定要不要展开细节。</p>
-          <div class="rowbtns">
-            <a class="btn btn--sm btn--primary" href="https://github.com/Cogniform/imagora" target="_blank" rel="noopener">了解 Imagora</a>
-          </div>
-          <p class="declaration">以真实工作台界面呈现，不使用未授权的生成成品图。</p>
+        <p class="footnote">以真实工作台界面呈现，不使用未授权的生成成品图。</p>
+      </div>
+    </article>
+
+    <div class="pieces">
+
+      <!-- 02 声之年轮 -->
+      <article class="piece piece--rings" id="w-rings" aria-labelledby="music-title">
+        <div class="piece__head">
+          <p class="tag"><span>02</span> 声之年轮 <i>个人作品</i></p>
+          <h3 id="music-title">时间，也可以被浏览。</h3>
+          <p>声之年轮 · 项目收录多位歌手，本页演示周杰伦。</p>
+        </div>
+
+        <div class="ringwell">
+          <div class="minidial" data-minidial role="group" aria-label="年轮：相邻年份的凹槽，可点选"></div>
+          <dl class="readout" aria-live="polite">
+            <div><dt>年份</dt><dd data-mini-year>2000</dd></div>
+            <div><dt>专辑</dt><dd data-mini-album>Jay</dd></div>
+            <div><dt>曲目</dt><dd data-mini-tracks>10</dd></div>
+          </dl>
+        </div>
+
+        <div class="piece__foot">
+          <a class="btn btn--ink" href="https://github.com/cslkkl/discography-showcase" target="_blank" rel="noopener">探索项目 <span aria-hidden="true">↗</span></a>
+          <p class="footnote">本页只演示周杰伦一位，项目共包含八位歌手。16 张专辑，一年一圈。</p>
         </div>
       </article>
 
-      <div class="works">
-
-        <div class="stack">
-
-          <!-- 声之年轮 -->
-          <div class="panel panel--flat" aria-labelledby="music-title">
-            <h3 id="music-title">时间，也可以被浏览。</h3>
-            <p>声之年轮 · 项目收录多位歌手，本页演示周杰伦。</p>
-
-            <div class="minidial" data-minidial role="group" aria-label="年轮：相邻年份的凹槽，可点选">
-              <!-- 由 JS 渲染三条真实年份凹槽 -->
-            </div>
-
-            <div class="readout">
-              <div>
-                <small>年份</small>
-                <strong data-mini-year>2000</strong>
-              </div>
-              <div>
-                <small>专辑</small>
-                <strong data-mini-album>Jay</strong>
-              </div>
-              <div>
-                <small>曲目</small>
-                <strong data-mini-tracks>10</strong>
-              </div>
-            </div>
-
-            <div class="rowbtns">
-              <a class="btn btn--sm" href="https://github.com/cslkkl/discography-showcase" target="_blank" rel="noopener">探索项目</a>
-            </div>
-            <p class="declaration">本页只演示周杰伦一位，项目共包含八位歌手。</p>
-          </div>
-
-          <!-- Imagora Desk -->
-          <div class="panel panel--flat" aria-labelledby="desk-title">
-            <h3 id="desk-title">画布，搬进会话里。</h3>
-            <p>Imagora Desk · 提示词卡与图片摊在同一张画布上。</p>
-
-            <figure class="shot">
-              <button class="screen shot__zoom" type="button"
-                      data-zoom="assets/imagora-desk.jpg"
-                      data-zoom-alt="DSH 里的无限画布：上方是提示词卡与它们引用的图片，跑完的结果回流成下面的新节点，节点之间用虚线连成参考关系"
-                      aria-label="放大查看 Imagora Desk 的画布">
-                <img src="assets/imagora-desk.jpg" alt="DSH 里的无限画布：提示词卡与引用的图片在上，跑完的结果回流成下面的新节点" loading="lazy" decoding="async">
-              </button>
-              <figcaption>真实运行画面 · 画布与回流</figcaption>
-            </figure>
-
-            <p>两点之间连一条线，那条线就是参考关系。请求直连你自己填的接口，密钥只写本机。</p>
-
-            <div class="rowbtns">
-              <a class="btn btn--sm" href="https://github.com/cslkkl/dsh-imagora-desk" target="_blank" rel="noopener">查看项目</a>
-            </div>
-          </div>
-
+      <!-- 03 网页标注 -->
+      <article class="piece piece--annot" data-annot id="w-annotator" aria-labelledby="annot-title">
+        <div class="piece__head">
+          <p class="tag"><span>03</span> 网页标注 <i>个人作品</i></p>
+          <h3 id="annot-title">直接指出问题。</h3>
+          <p>选它、写下想法、整理出上下文。</p>
         </div>
 
-        <div class="stack">
-
-          <!-- 网页标注 -->
-          <div class="panel panel--flat" data-annot aria-labelledby="annot-title">
-            <h3 id="annot-title">直接指出问题。</h3>
-            <p>网页标注 · 选它、写下想法、整理出上下文。</p>
-
-            <div class="screen">
-              <div class="page">
-                <button class="page__target" type="button" data-target="title">
-                  <span class="page__label">标题</span>
-                  <span class="page__text page__text--title" data-target-title>把重复的步骤，留给工具。</span>
-                </button>
-                <button class="page__target" type="button" data-target="body">
-                  <span class="page__label">正文</span>
-                  <span class="page__text" data-target-body>从发现问题到完成修改，让每一次操作都有清楚的上下文。</span>
-                </button>
-                <div class="note note--comment" data-comment hidden><span data-comment-text></span></div>
-              </div>
-
-              <div class="compose">
-                <label class="compose__label" for="comment-input">批注</label>
-                <input class="field" id="comment-input" type="text" data-comment-input
-                       placeholder="写下你想改的地方…" autocomplete="off">
-                <div class="compose__row">
-                  <span class="spec-hint" data-annot-hint>独立演示 · 先选一处</span>
-                  <button class="btn btn--sm btn--primary" type="button" data-build disabled>生成上下文</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="note note--result" data-context-result hidden>
-              <div class="note__head">生成结果 · 仅本地文本</div>
-              <dl class="note__fields">
-                <dt>目标</dt><dd data-out-target>—</dd>
-                <dt>批注</dt><dd data-out-comment>—</dd>
-                <dt>结构化</dt><dd><pre class="note__code" data-out-json>—</pre></dd>
-              </dl>
-            </div>
-
-            <p class="declaration">独立演示，不连接真实会话，也不会读取真实页面。</p>
-
-            <div class="rowbtns">
-              <a class="btn btn--sm" href="https://github.com/cslkkl/dsh-web-annotator" target="_blank" rel="noopener">查看项目</a>
-            </div>
+        <div class="screen annotbox">
+          <div class="page">
+            <button class="page__target" type="button" data-target="title">
+              <span class="page__label">标题</span>
+              <span class="page__text page__text--title" data-target-title>把重复的步骤，留给工具。</span>
+            </button>
+            <button class="page__target" type="button" data-target="body">
+              <span class="page__label">正文</span>
+              <span class="page__text" data-target-body>从发现问题到完成修改，让每一次操作都有清楚的上下文。</span>
+            </button>
+            <div class="note note--comment" data-comment hidden><span data-comment-text></span></div>
           </div>
 
-          <!-- CPA -->
-          <div class="panel panel--flat" data-cpa aria-labelledby="cpa-title">
-            <h3 id="cpa-title">少切一次窗口。</h3>
-            <p>CPA 切换器 · 账号与额度，就在手边。</p>
-
-            <figure class="shot">
-              <button class="screen shot__zoom" type="button"
-                      data-zoom="assets/cpa.png"
-                      data-zoom-alt="CPA 切换器真实界面：账号卡、额度与签到状态"
-                      aria-label="放大查看 CPA 切换器的真实界面">
-                <img src="assets/cpa.png" alt="CPA 切换器真实界面：账号卡、额度与签到状态" loading="lazy" decoding="async">
-              </button>
-              <figcaption>真实界面 · 账号卡与额度汇总</figcaption>
-            </figure>
-
-            <p class="demo-label">可点的演示 · 切换账号试试</p>
-            <div class="readout readout--cpa">
-              <div>
-                <small>演示账号</small>
-                <strong data-account-name>Demo Account A</strong>
-                <span class="readout__meta" data-account-status>已启用 · 已签到</span>
-              </div>
-              <div>
-                <small>可用积分</small>
-                <strong data-account-balance>12,000</strong>
-              </div>
-            </div>
-
-            <div class="rowbtns">
-              <div class="segment" role="group" aria-label="切换演示账号">
-                <button type="button" aria-pressed="true" data-account="A">账号 A</button>
-                <button type="button" aria-pressed="false" data-account="B">账号 B</button>
-                <button type="button" aria-pressed="false" data-account="C">账号 C</button>
-              </div>
-            </div>
-
-            <p class="declaration">虚构账号与演示额度，非真实数据。</p>
-
-            <div class="rowbtns">
-              <a class="btn btn--sm" href="https://github.com/cslkkl/dsh-cpa-switch" target="_blank" rel="noopener">查看项目</a>
+          <div class="compose">
+            <label class="compose__label" for="comment-input">批注</label>
+            <input class="field" id="comment-input" type="text" data-comment-input
+                   placeholder="写下你想改的地方…" autocomplete="off">
+            <div class="compose__row">
+              <span class="spec-hint" data-annot-hint>独立演示 · 先选一处</span>
+              <button class="btn btn--sm btn--primary" type="button" data-build disabled>生成上下文</button>
             </div>
           </div>
-
-          <!-- 模型接线板 -->
-          <div class="panel panel--flat" aria-labelledby="switchboard-title">
-            <h3 id="switchboard-title">派出去的活，换个模型。</h3>
-            <p>模型接线板 · 每个成员各接一条线路，点一下就换。</p>
-
-            <figure class="shot">
-              <div class="screen screen--tall">
-                <button class="shot__zoom" type="button"
-                        data-zoom="assets/switchboard.png"
-                        data-zoom-alt="模型接线板浮层：每行一位成员的名称、职责与该成员实际使用的模型，右侧是运行状态徽标"
-                        aria-label="放大查看模型接线板的成员列表">
-                  <img src="assets/switchboard.png" alt="模型接线板浮层：每行一位成员的名称、职责与该成员实际使用的模型" loading="lazy" decoding="async">
-                </button>
-              </div>
-              <figcaption>真实组件画面 · 成员与路由</figcaption>
-            </figure>
-
-            <p>点名、本对话默认、按名字或任务描述匹配规则、全局默认，逐层往下找，都没命中就继承主 Agent。</p>
-
-            <div class="rowbtns">
-              <a class="btn btn--sm" href="https://github.com/cslkkl/dsh-switchboard" target="_blank" rel="noopener">查看项目</a>
-            </div>
-            <p class="declaration">配图为虚构成员名与演示路由，不是真实会话。</p>
-          </div>
-
         </div>
-      </div>
-    </section>
 
-    <!-- ================= 在线工具 ================= -->
-    <section id="tools" aria-labelledby="tools-title">
-      <div class="head">
+        <div class="note note--result" data-context-result hidden>
+          <div class="note__head">生成结果 · 仅本地文本</div>
+          <dl class="note__fields">
+            <dt>目标</dt><dd data-out-target>待生成</dd>
+            <dt>批注</dt><dd data-out-comment>待生成</dd>
+            <dt>结构化</dt><dd><pre class="note__code" data-out-json>待生成</pre></dd>
+          </dl>
+        </div>
+
+        <div class="piece__foot">
+          <a class="btn btn--lemon" href="https://github.com/cslkkl/dsh-web-annotator" target="_blank" rel="noopener">查看项目 <span aria-hidden="true">↗</span></a>
+          <p class="footnote">独立演示，不连接真实会话，也不会读取真实页面。</p>
+        </div>
+      </article>
+
+      <!-- 04 CPA 切换器 -->
+      <article class="piece piece--cpa" data-cpa id="w-cpa" aria-labelledby="cpa-title">
+        <div class="piece__head">
+          <p class="tag"><span>04</span> CPA 切换器 <i>个人作品</i></p>
+          <h3 id="cpa-title">少切一次窗口。</h3>
+          <p>账号与额度，就在手边。</p>
+        </div>
+
+        <figure class="shot">
+          <button class="screen__zoom shot__zoom" type="button"
+                  data-zoom="assets/cpa.png"
+                  data-zoom-alt="CPA 切换器真实界面：账号卡、额度与签到状态"
+                  aria-label="放大查看 CPA 切换器的真实界面">
+            <img src="assets/cpa.png" alt="CPA 切换器真实界面：账号卡、额度与签到状态" width="1400" height="560" loading="lazy" decoding="async">
+          </button>
+          <figcaption>真实界面 · 账号卡与额度汇总</figcaption>
+        </figure>
+
+        <p class="demo-label">可点的演示 · 切换账号试试</p>
+        <div class="readout readout--cpa">
+          <div>
+            <dt>演示账号</dt>
+            <dd><strong data-account-name>Demo Account A</strong><span class="readout__meta" data-account-status>已启用 · 已签到</span></dd>
+          </div>
+          <div>
+            <dt>可用积分</dt>
+            <dd><strong data-account-balance>12,000</strong></dd>
+          </div>
+        </div>
+        <div class="segment" role="group" aria-label="切换演示账号">
+          <button type="button" aria-pressed="true" data-account="A">账号 A</button>
+          <button type="button" aria-pressed="false" data-account="B">账号 B</button>
+          <button type="button" aria-pressed="false" data-account="C">账号 C</button>
+        </div>
+        <p class="footnote">虚构账号与演示额度，非真实数据。</p>
+        <div class="piece__foot">
+          <a class="btn btn--ink" href="https://github.com/cslkkl/dsh-cpa-switch" target="_blank" rel="noopener">查看项目 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <!-- 05 模型接线板 -->
+      <article class="piece piece--switch" id="w-switchboard" aria-labelledby="switchboard-title">
+        <div class="piece__head">
+          <p class="tag"><span>05</span> 模型接线板 <i>个人作品</i></p>
+          <h3 id="switchboard-title">派出去的活，换个模型。</h3>
+          <p>每个成员各接一条线路，点一下就换。</p>
+        </div>
+
+        <figure class="shot shot--portrait">
+          <button class="screen__zoom shot__zoom" type="button"
+                  data-zoom="assets/switchboard.png"
+                  data-zoom-alt="模型接线板浮层：每行一位成员的名称、职责与该成员实际使用的模型，右侧是运行状态徽标"
+                  aria-label="放大查看模型接线板的成员列表">
+            <img src="assets/switchboard.png" alt="模型接线板浮层：每行一位成员的名称、职责与该成员实际使用的模型" width="900" height="1089" loading="lazy" decoding="async">
+          </button>
+          <figcaption>真实组件画面 · 成员与路由</figcaption>
+        </figure>
+
+        <p class="piece__note">点名、本对话默认、按名字或任务描述匹配规则、全局默认，逐层往下找，都没命中就继承主 Agent。</p>
+        <div class="piece__foot">
+          <a class="btn btn--ink" href="https://github.com/cslkkl/dsh-switchboard" target="_blank" rel="noopener">查看项目 <span aria-hidden="true">↗</span></a>
+          <p class="footnote">配图为虚构成员名与演示路由，不是真实会话。</p>
+        </div>
+      </article>
+
+      <!-- 06 Imagora Desk -->
+      <article class="piece piece--desk" id="w-desk" aria-labelledby="desk-title">
+        <div class="piece__head">
+          <p class="tag"><span>06</span> IMAGORA DESK <i>个人作品</i></p>
+          <h3 id="desk-title">画布，搬进会话里。</h3>
+          <p>提示词卡与图片摊在同一张画布上。</p>
+        </div>
+
+        <figure class="shot">
+          <button class="screen__zoom shot__zoom" type="button"
+                  data-zoom="assets/imagora-desk.jpg"
+                  data-zoom-alt="DSH 里的无限画布：上方是提示词卡与它们引用的图片，跑完的结果回流成下面的新节点，节点之间用虚线连成参考关系"
+                  aria-label="放大查看 Imagora Desk 的画布">
+            <img src="assets/imagora-desk.jpg" alt="DSH 里的无限画布：提示词卡与引用的图片在上，跑完的结果回流成下面的新节点" width="1400" height="788" loading="lazy" decoding="async">
+          </button>
+          <figcaption>真实运行画面 · 画布与回流</figcaption>
+        </figure>
+
+        <p class="piece__note">两点之间连一条线，那条线就是参考关系。请求直连你自己填的接口，密钥只写本机。</p>
+        <div class="piece__foot">
+          <a class="btn btn--ink" href="https://github.com/cslkkl/dsh-imagora-desk" target="_blank" rel="noopener">查看项目 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 02 工具 ================= -->
+  <section class="chapter chapter--tools" id="tools" aria-labelledby="tools-title">
+    <div class="chapter__inner">
+      <header class="chapter-head">
+        <span class="chapter-head__no" aria-hidden="true">02</span>
         <h2 id="tools-title">工具，也能直接用。</h2>
         <p>不必下载：贴一个地址，几十秒后拿结果。跑在我自己的服务器上。</p>
-      </div>
+      </header>
 
-      <article class="imagora">
-        <div class="screen">
-          <button class="screen__zoom" type="button"
+      <article class="feature feature--requiem" id="w-requiem" aria-labelledby="requiem-title">
+        <div class="feature__copy">
+          <p class="tag"><span>07</span> CODE REQUIEM <i>个人作品 / 在线可跑</i></p>
+          <h3 id="requiem-title">给一个仓库地址，<br>读它的生命体征。</h3>
+          <p>输入任意公开 Git 仓库，六维健康分全部由确定性算法算出。AI 只负责把指标写成一份能贴进交接单的话：活着的写遗嘱，断气的写悼词。</p>
+          <div class="actions">
+            <a class="btn btn--lemon" href="http://110.41.59.97/requiem/" target="_blank" rel="noopener">直接试用 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--outline-light" href="https://github.com/cslkkl/code-requiem" target="_blank" rel="noopener">看源码</a>
+          </div>
+          <p class="footnote">部署在自有服务器；一次判读 10–90 秒，匿名 GitHub 配额对全站共享。</p>
+        </div>
+        <div class="feature__media">
+          <button class="screen__zoom feature__zoom" type="button"
                   data-zoom="assets/requiem.jpg"
                   data-zoom-alt="代码安魂曲的判读结果：Kornia 拿到 91 分，旁边是最后提交、bus factor、贡献者、提交总数、享年与风险点，下面是三句话回答"
                   aria-label="放大查看代码安魂曲的判读结果">
-            <img src="assets/requiem.jpg" alt="代码安魂曲的判读结果：91 分，六项指标与三句回答" loading="lazy" decoding="async">
+            <img src="assets/requiem.jpg" alt="代码安魂曲的判读结果：91 分，六项指标与三句回答" width="1400" height="788" loading="lazy" decoding="async">
           </button>
         </div>
-        <div class="copy">
-          <div class="roleline">CODE REQUIEM · 个人作品 / 在线可跑</div>
-          <h3>给一个仓库地址，<br>读它的生命体征。</h3>
-          <p>输入任意公开 Git 仓库，六维健康分全部由确定性算法算出；AI 只负责把指标写成一份能贴进交接单的话。活着的写遗嘱，断气的写悼词。</p>
-          <div class="rowbtns">
-            <a class="btn btn--sm btn--primary" href="http://110.41.59.97/requiem/" target="_blank" rel="noopener">直接试用</a>
-            <a class="btn btn--sm" href="https://github.com/cslkkl/code-requiem" target="_blank" rel="noopener">看源码</a>
-          </div>
-          <p class="declaration">部署在自有服务器；一次判读 10–90 秒，匿名 GitHub 配额对全站共享。</p>
-        </div>
       </article>
-    </section>
 
-    <!-- ================= 试玩 ================= -->
-    <section id="play" aria-labelledby="play-title">
-      <div class="head">
-        <h2 id="play-title">先开一把。</h2>
-        <p>两款都是跑在浏览器里的游戏，不用装、不用注册。一款在这页直接发车，一款是单文件 HTML，下载双击即可。</p>
+      <div class="facts" aria-label="代码安魂曲指标">
+        <div><b>6</b><span>维健康分</span></div>
+        <div><b>0</b><span>随机性：同一仓库同一结果</span></div>
+        <div><b>10–90s</b><span>一次判读</span></div>
+        <div><b>LIVE</b><span>在线可用，不用装</span></div>
       </div>
+    </div>
+  </section>
 
-      <div class="play">
-        <div class="play__copy">
-          <div class="roleline">SIROCCO · 个人作品 / 本站可直接试玩</div>
-          <h3>在浏览器里，<br>把车开出去。</h3>
-          <p>纸墨渲染的沙漠拉力。四张手工地图、五位不同性格的对手、真实抓地与氮气预算，全部跑在浏览器里，不用安装。</p>
-          <ul class="play__list">
-            <li><b>四种模式</b>三圈拉力、单车计时、冠军巡回、无边界自由漫游</li>
-            <li><b>冰面专图</b>抓地只剩三成，长距离甩尾按滑移角回能</li>
-            <li><b>起步判定</b>倒计时压线踩油门，完美起步弹射出发</li>
-          </ul>
-          <div class="rowbtns">
-            <a class="btn btn--primary" href="/sirocco/">开始驾驶</a>
-          </div>
-        </div>
-        <div class="play__stage" aria-hidden="true">
-          <div class="track">
-            <span class="track__ring track__ring--1"></span>
-            <span class="track__ring track__ring--2"></span>
-            <span class="track__ring track__ring--3"></span>
-            <span class="track__car"></span>
-            <div class="track__core">
-              <strong>SIROCCO</strong>
-              <span>沙脊 · 04 地图</span>
-            </div>
-          </div>
-        </div>
+  <!-- ================= 03 试玩 ================= -->
+  <section class="chapter chapter--play" id="play" aria-labelledby="play-title">
+    <header class="chapter-head">
+      <span class="chapter-head__no" aria-hidden="true">03</span>
+      <h2 id="play-title">先开一把。</h2>
+      <p>两款都是跑在浏览器里的游戏，不用装、不用注册。一款在这页直接发车，一款是单文件 HTML，下载双击即可。</p>
+    </header>
+
+    <article class="game game--sirocco" id="w-sirocco" aria-labelledby="sirocco-title">
+      <div class="game__copy">
+        <p class="tag"><span>08</span> SIROCCO 沙脊 <i>个人作品 / 本站可直接试玩</i></p>
+        <h3 id="sirocco-title">在浏览器里，<br>把车开出去。</h3>
+        <p>纸墨渲染的沙漠拉力。四张手工地图、五位不同性格的对手、真实抓地与氮气预算，全部跑在浏览器里，不用安装。</p>
+        <ul class="game__list">
+          <li><b>四种模式</b><span>三圈拉力、单车计时、冠军巡回、无边界自由漫游</span></li>
+          <li><b>冰面专图</b><span>抓地只剩三成，长距离甩尾按滑移角回能</span></li>
+          <li><b>起步判定</b><span>倒计时压线踩油门，完美起步弹射出发</span></li>
+        </ul>
+        <a class="btn btn--primary" href="/sirocco/">开始驾驶 <span aria-hidden="true">↗</span></a>
       </div>
+      <figure class="game__shot">
+        <button class="screen__zoom" type="button"
+                data-zoom="assets/sirocco.jpg"
+                data-zoom-alt="SIROCCO 沙脊的纸墨沙漠赛道与赛车画面"
+                aria-label="放大查看 SIROCCO 沙脊的画面">
+          <img src="assets/sirocco.jpg" alt="SIROCCO 沙脊的纸墨沙漠赛道与赛车画面" width="1400" height="788" loading="lazy" decoding="async">
+        </button>
+      </figure>
+    </article>
 
-      <div class="play play--single">
-        <div class="play__copy">
-          <div class="roleline">双刃战士 · 纵目 · 个人作品 / 下载即玩</div>
-          <h3>一人一把刀，<br>守一个坑。</h3>
-          <p>两个三星堆纵目祭司，爬不到别处去。单文件 HTML，双击就能开打；两个人挤一个键盘，插上手柄则各控一人。</p>
-          <ul class="play__list">
-            <li><b>六阵递进</b>一档比一档厚，末阵是器心 · 纵目之主</li>
-            <li><b>十一种武器</b>七件近战、四件投掷，刀有耐久，挥到 0 就断</li>
-            <li><b>断网可打</b>不用起服务，也不读本地以外的任何东西</li>
-          </ul>
-          <div class="rowbtns">
-            <a class="btn btn--primary" href="https://github.com/cslkkl/double-blade-zongmu" target="_blank" rel="noopener">下载开打</a>
-          </div>
-        </div>
-        <div class="play__stage">
-          <div class="screen">
-            <button class="screen__zoom" type="button"
-                    data-zoom="assets/zongmu.jpg"
-                    data-zoom-alt="纵目的第一阵：两个青铜纵目祭司站在祭祀坑里，坑后平台上挂着青铜钟与铜鼓，左侧是血条与武器耐久"
-                    aria-label="放大查看纵目的第一阵画面">
-              <img src="assets/zongmu.jpg" alt="纵目的第一阵：两个青铜纵目祭司站在祭祀坑里，坑后平台上挂着青铜钟与铜鼓" loading="lazy" decoding="async">
-            </button>
-          </div>
-        </div>
+    <article class="game game--zongmu" id="w-zongmu" aria-labelledby="zongmu-title">
+      <figure class="game__shot">
+        <button class="screen__zoom" type="button"
+                data-zoom="assets/zongmu.jpg"
+                data-zoom-alt="纵目的第一阵：两个青铜纵目祭司站在祭祀坑里，坑后平台上挂着青铜钟与铜鼓，左侧是血条与武器耐久"
+                aria-label="放大查看纵目的第一阵画面">
+          <img src="assets/zongmu.jpg" alt="纵目的第一阵：两个青铜纵目祭司站在祭祀坑里，坑后平台上挂着青铜钟与铜鼓" width="1400" height="788" loading="lazy" decoding="async">
+        </button>
+      </figure>
+      <div class="game__copy">
+        <p class="tag"><span>09</span> 双刃战士 · 纵目 <i>个人作品 / 下载即玩</i></p>
+        <h3 id="zongmu-title">一人一把刀，<br>守一个坑。</h3>
+        <p>两个三星堆纵目祭司，爬不到别处去。单文件 HTML，双击就能开打；两个人挤一个键盘，插上手柄则各控一人。</p>
+        <ul class="game__list">
+          <li><b>六阵递进</b><span>一档比一档厚，末阵是器心 · 纵目之主</span></li>
+          <li><b>十一种武器</b><span>七件近战、四件投掷，刀有耐久，挥到 0 就断</span></li>
+          <li><b>断网可打</b><span>不用起服务，也不读本地以外的任何东西</span></li>
+        </ul>
+        <a class="btn btn--ink" href="https://github.com/cslkkl/double-blade-zongmu" target="_blank" rel="noopener">下载开打 <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
+    </article>
+  </section>
 
-    <!-- ================= 索引 ================= -->
-    <section id="index" aria-labelledby="index-title">
-      <div class="head">
-        <h2 id="index-title">还有这些探索。</h2>
-        <div class="segment" role="group" aria-label="筛选项目">
-          <button type="button" aria-pressed="true" data-filter="all">全部</button>
-          <button type="button" aria-pressed="false" data-filter="own">个人作品</button>
-          <button type="button" aria-pressed="false" data-filter="contrib">开源参与</button>
-        </div>
-      </div>
+  <!-- ================= 04 索引 ================= -->
+  <section class="chapter chapter--index" id="index" aria-labelledby="index-title">
+    <header class="chapter-head">
+      <span class="chapter-head__no" aria-hidden="true">04</span>
+      <h2 id="index-title">还有这些探索。</h2>
+      <p>所有在跑的东西，排成一张可以筛的清单。</p>
+    </header>
+    <div class="filters" role="group" aria-label="筛选项目">
+      <button type="button" aria-pressed="true" data-filter="all">全部</button>
+      <button type="button" aria-pressed="false" data-filter="own">个人作品</button>
+      <button type="button" aria-pressed="false" data-filter="contrib">开源参与</button>
+    </div>
+    <div class="rows" data-project-list></div>
+  </section>
 
-      <div class="rows" data-project-list></div>
-    </section>
+  <!-- ================= 05 关于 ================= -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <span class="about__no" aria-hidden="true">05</span>
+    <h2 id="about-title">先遇到一个麻烦，<br>再给它做一个工具。</h2>
+    <div class="about__body">
+      <p>我关注交互、工具与可视化。有些是给自己省事的工具，有些只是想把一个画面真的跑起来。这里不只放结论，也尽量让人亲手试一下。</p>
+      <a class="btn btn--primary" href="https://github.com/cslkkl" target="_blank" rel="noopener">在 GitHub 继续看 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 
-    <!-- ================= 关于 ================= -->
-    <section id="about" class="about" aria-labelledby="about-title">
-      <h2 id="about-title">先遇到一个麻烦，<br>再给它做一个工具。</h2>
-      <div>
-        <p>我关注交互、工具与可视化。有些是给自己省事的工具，有些只是想把一个画面真的跑起来。这里不只放结论，也尽量让人亲手试一下。</p>
-        <div class="rowbtns">
-          <a class="btn btn--sm btn--primary" href="https://github.com/cslkkl" target="_blank" rel="noopener">在 GitHub 继续看</a>
-        </div>
-      </div>
-    </section>
+</main>
 
-  </main>
-
-  <footer>
-    <span>KKLCSL / PLAYGROUND</span>
-    <span><a href="https://github.com/cslkkl" target="_blank" rel="noopener">GitHub</a> · 作品持续更新</span>
-  </footer>
-</div>
+<footer class="site-footer">
+  <span>KKLCSL / PLAYGROUND</span>
+  <span>2026 · 广东东莞</span>
+  <span><a href="https://github.com/cslkkl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></span>
+</footer>
 
 <!-- 图片放大层 -->
 <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
@@ -407,6 +398,5 @@
   <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭图片">×</button>
 </div>
 
-<script src="js/app.js"></script>
 </body>
 </html>
