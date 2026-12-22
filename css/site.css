@@ -848,3 +848,14 @@ html.has-motion .chapter-head .chapter-head__no { transition: opacity 1.2s var(-
 .tuner__row { font-size: 13px; }
 .site-footer, .manifesto__top { font-size: 12px; }
 .manifesto__note { font-size: 13px; }
+
+/* 首屏文字不可拉选：在粒子场上拖动/长按时不误选文字 */
+.site-header,
+.hero,
+.hero *,
+.signal-index,
+.signal-index * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
