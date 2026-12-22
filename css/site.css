@@ -812,3 +812,39 @@ html.has-motion .chapter-head .chapter-head__no { transition: opacity 1.2s var(-
   .scratch__box { height: 146px; }
   .index-search { width: 100%; }
 }
+
+/* ================================================================ 可读性字号提升 */
+
+:root { --muted: #a4adba; }
+.hero__topline, .signal-index__bar, .signal-card__cap { font-size: 12px; }
+.hero__coords { font-size: 12px; }
+.hero__kicker { font-size: 13px; }
+.hero__tags { font-size: 12px; }
+.hero__hint { font-size: 11px; }
+.console__label, .console__tip { font-size: 12px; }
+.console__head p { font-size: 17px; }
+.tabs button { font-size: 13px; }
+.stage-card__note, .stage-card__link { font-size: 13px; }
+.tag { font-size: 12px; }
+.tag span { min-width: 32px; font-size: 12px; }
+.footnote { font-size: 14px; }
+.btn { font-size: 15px; }
+.btn--sm { font-size: 13px; }
+.chapter-head p { font-size: clamp(17px, 1.25vw, 22px); }
+.piece__head > p:not(.tag) { font-size: clamp(16px, 1.05vw, 21px); }
+.piece__note { font-size: clamp(16px, 1.05vw, 20px); }
+.game__copy > p:not(.tag) { font-size: clamp(16px, 1.05vw, 20px); }
+.game__list li { font-size: 15px; }
+.facts span, .demo-label, .shot figcaption, .readout dt, .readout .readout__meta { font-size: 12px; }
+.dial__center span, .minidial__center span { font-size: 12px; }
+.filters button { font-size: 13px; }
+.row__no { font-size: 13px; }
+.row__name { font-size: 21px; }
+.row__desc { font-size: 16px; }
+.row__credit, .row__go { font-size: 12px; }
+.index-search input { font-size: 16px; }
+.index-search__label, .index-search__count { font-size: 12px; }
+.toy__top, .scratch__hint, .mag-hint { font-size: 12px; }
+.tuner__row { font-size: 13px; }
+.site-footer, .manifesto__top { font-size: 12px; }
+.manifesto__note { font-size: 13px; }
