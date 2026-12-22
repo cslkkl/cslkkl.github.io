@@ -89,11 +89,13 @@
         const a = fieldAngle(p.x, p.y, t);
         let nx = p.x + Math.cos(a) * p.v;
         let ny = p.y + Math.sin(a) * p.v;
+        let captured = false;
         if (charge > .01) {
           const px = pointer.x - p.x, py = pointer.y - p.y;
           const pd = Math.sqrt(px * px + py * py) || 1;
           const gatherRadius = Math.min(260, Math.max(90, Math.min(W, H) * .22));
           if (pd < gatherRadius) {
+            captured = true;
             const reach = Math.pow(1 - pd / gatherRadius, 1.4);
             const pull = ease * (.008 + .055 * reach);
             const swirl = ease * (.7 + 1.6 * charge) * reach;
@@ -116,8 +118,8 @@
           ctx.stroke();
         }
         p.x = nx; p.y = ny;
-        if (!held) p.age++;
-        if (!held && (p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20)) {
+        if (!captured) p.age++;
+        if (!captured && (p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20)) {
           particles[i] = makeParticle();
         }
       }
