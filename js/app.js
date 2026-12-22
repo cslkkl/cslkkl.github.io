@@ -81,8 +81,9 @@
         ctx.fillStyle = "rgba(6, 8, 10, .065)";
         ctx.fillRect(0, 0, W, H);
       }
-      if (held) holdCharge = Math.min(1, holdCharge + .018);
+      if (held) holdCharge = Math.min(1, holdCharge + .012);
       const charge = held ? holdCharge : 0;
+      const ease = charge * charge * (3 - 2 * charge);
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         const a = fieldAngle(p.x, p.y, t);
@@ -91,19 +92,20 @@
         if (charge > .01) {
           const px = pointer.x - p.x, py = pointer.y - p.y;
           const pd = Math.sqrt(px * px + py * py) || 1;
-          const gatherRadius = Math.min(360, Math.max(150, Math.min(W, H) * .32));
+          const gatherRadius = Math.min(260, Math.max(90, Math.min(W, H) * .22));
           if (pd < gatherRadius) {
-            const reach = Math.sqrt(1 - pd / gatherRadius);
-            const pull = charge * (.028 + .22 * reach);
-            nx += px * pull - (py / pd) * (2.2 + 3.6 * charge) * charge * reach;
-            ny += py * pull + (px / pd) * (2.2 + 3.6 * charge) * charge * reach;
+            const reach = Math.pow(1 - pd / gatherRadius, 1.4);
+            const pull = ease * (.008 + .055 * reach);
+            const swirl = ease * (.7 + 1.6 * charge) * reach;
+            nx += px * pull - (py / pd) * swirl;
+            ny += py * pull + (px / pd) * swirl;
           }
         }
         if (releaseKick > .01) {
           const rx = p.x - pointer.x, ry = p.y - pointer.y;
           const rd = Math.sqrt(rx * rx + ry * ry) || 1;
-          nx += (rx / rd) * releaseKick * 14;
-          ny += (ry / rd) * releaseKick * 14;
+          nx += (rx / rd) * releaseKick * 4;
+          ny += (ry / rd) * releaseKick * 4;
         }
         if (paint) {
           ctx.strokeStyle = "rgba(" + p.rgb + "," + p.a + ")";
@@ -119,7 +121,7 @@
           particles[i] = makeParticle();
         }
       }
-      if (!held && releaseKick > .01) releaseKick *= .88;
+      if (!held && releaseKick > .01) releaseKick *= .9;
       if (pointer.hp > 0) pointer.hp--;
     }
 
@@ -148,15 +150,7 @@
       advance(now - started, true);
       if (held) {
         ctx.save();
-        const gatherRadius = Math.min(360, Math.max(150, Math.min(W, H) * .32));
-        ctx.strokeStyle = "rgba(217, 255, 43, " + (.16 + .2 * holdCharge) + ")";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 7]);
-        ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, gatherRadius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.strokeStyle = "rgba(217, 255, 43, " + (.25 + .45 * holdCharge) + ")";
+        ctx.strokeStyle = "rgba(217, 255, 43, " + (.18 + .3 * holdCharge) + ")";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, 18 + 36 * holdCharge, 0, Math.PI * 2);
