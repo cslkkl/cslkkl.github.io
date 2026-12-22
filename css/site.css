@@ -638,3 +638,143 @@ html.has-motion [data-parallax] { will-change: transform; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ================================================================ 第 12 轮 · 全页信号观测日志 */
+
+.ambient-field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; pointer-events: none; opacity: .88; }
+main, .site-footer { position: relative; z-index: 1; }
+
+.chapter { padding: clamp(130px, 12vw, 220px) var(--pad); }
+.chapter-head {
+  position: relative;
+  top: auto;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 360px);
+  column-gap: 24px;
+  align-items: end;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 0;
+  margin-bottom: clamp(56px, 7vw, 110px);
+  background: transparent;
+}
+.chapter-head__no {
+  position: absolute;
+  top: -.04em;
+  left: -.07em;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: clamp(100px, 11.5vw, 240px);
+  font-weight: 200;
+  line-height: .78;
+  letter-spacing: -.08em;
+  color: rgba(217, 255, 43, .08);
+  -webkit-text-stroke: 1px rgba(217, 255, 43, .46);
+  pointer-events: none;
+}
+.chapter-head h2 {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  padding-top: clamp(70px, 8vw, 160px);
+  text-wrap: balance;
+}
+.chapter-head p { grid-column: 2; align-self: end; max-width: 26em; font-size: clamp(15px, 1.05vw, 19px); }
+
+/* 02 工具：蓝场改成一片信号辉光，留出呼吸 */
+.chapter--tools { background: radial-gradient(72% 100% at 72% 0%, rgba(43, 69, 255, .5), transparent 68%); }
+.chapter--tools .chapter-head { background: transparent; }
+.chapter--tools .chapter-head p,
+.chapter--tools .tag i,
+.chapter--tools .footnote,
+.chapter--tools .feature__copy > p:not(.tag):not(.footnote) { color: var(--muted); }
+.chapter--tools .chapter-head__no { color: rgba(217, 255, 43, .08); -webkit-text-stroke-color: rgba(217, 255, 43, .46); }
+.facts span { color: var(--muted); }
+
+.manifesto__sticky { background: transparent; }
+
+/* 01 作品：去卡片化，改成一页一条的场记 */
+.pieces { column-gap: clamp(24px, 4vw, 56px); row-gap: 0; margin-top: 76px; border-top: 1px solid var(--line); counter-reset: fieldnote 1; }
+.piece {
+  position: relative;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: clamp(46px, 5.4vw, 88px) 0;
+  counter-increment: fieldnote;
+}
+.piece::after { display: none; }
+.piece::before {
+  content: "0" counter(fieldnote);
+  position: absolute;
+  top: .1em;
+  right: 0;
+  font-size: clamp(64px, 8vw, 150px);
+  font-weight: 200;
+  line-height: .8;
+  letter-spacing: -.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  pointer-events: none;
+}
+.piece--rings {
+  background: linear-gradient(90deg, rgba(43, 69, 255, .42), rgba(43, 69, 255, 0) 72%);
+  border-bottom-color: var(--line-strong);
+  padding: clamp(40px, 5vw, 80px) 0;
+}
+
+/* 03 试玩：两张全宽场记，不加外框 */
+.game { border: 0; border-top: 1px solid var(--line); background: transparent; padding: clamp(46px, 5.4vw, 88px) 0; }
+.game + .game { margin-top: 0; border-bottom: 1px solid var(--line); }
+.game--sirocco { border-color: var(--line-strong); }
+
+/* 04 索引：更长的行距 */
+.rows { border-top-color: var(--line-strong); }
+.row { padding: 21px 8px; }
+.filters { margin-top: -34px; margin-bottom: 34px; }
+
+/* 大号章节字入场：字距从散到紧 + 幽灵编号滑入 */
+html.has-motion .chapter-head:not(.is-in) h2 { letter-spacing: .035em; filter: blur(6px); }
+html.has-motion .chapter-head h2 { transition: letter-spacing 1.15s var(--ease), filter 1.15s var(--ease); }
+html.has-motion .chapter-head:not(.is-in) .chapter-head__no { opacity: 0; transform: translateX(-40px); }
+html.has-motion .chapter-head .chapter-head__no { transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
+
+@media (max-width: 900px) {
+  .chapter { padding: 72px var(--pad) 60px; }
+  .chapter-head { display: block; margin-bottom: 34px; }
+  .chapter-head__no { position: static; display: block; font-size: 88px; margin-bottom: 4px; }
+  .chapter-head h2 { padding-top: 0; }
+  .chapter-head p { margin-top: 12px; }
+  .piece { padding: 42px 0; }
+  .piece::before { font-size: 72px; }
+  .game { padding: 42px 0; }
+  .row { padding: 12px 4px; }
+  .filters { margin-top: -18px; margin-bottom: 22px; }
+}
+
+.about { position: relative; display: block; padding: clamp(130px, 12vw, 220px) var(--pad); border-top: 1px solid var(--line-strong); }
+.about__no {
+  position: absolute;
+  top: -.04em;
+  left: -.07em;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: clamp(100px, 11.5vw, 240px);
+  font-weight: 200;
+  line-height: .78;
+  letter-spacing: -.08em;
+  color: rgba(217, 255, 43, .08);
+  -webkit-text-stroke: 1px rgba(217, 255, 43, .46);
+  pointer-events: none;
+}
+.about h2 { position: relative; z-index: 1; padding-top: clamp(70px, 8vw, 160px); }
+.about__body { margin-top: 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.about__body p { max-width: 34em; }
+.about__body .btn { flex: none; }
+
+@media (max-width: 900px) {
+  .about { padding: 72px var(--pad) 62px; }
+  .about__no { position: static; display: block; font-size: 88px; margin-bottom: 4px; }
+  .about h2 { padding-top: 0; }
+  .about__body { align-items: flex-start; flex-direction: column; }
+}

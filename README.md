@@ -1,8 +1,20 @@
-# KKLCSL Playground — CHROMATIC SIGNAL LAB（第 12 轮：索引重排 + 商业设计代表作）
+# KKLCSL Playground — CHROMATIC SIGNAL LAB（第 13 轮：全页信号观测日志）
 
 本地预览：在仓库根目录跑 `python -m http.server 8899`，打开 <http://127.0.0.1:8899/>
 
 第 11 轮起使用「CHROMATIC SIGNAL LAB」：深黑 `#06080a`、主文字 `#f0f2ec`、荧光绿 `#d9ff2b`、钴蓝 `#2b45ff`、次要文字 `#8f98a5`。超轻 Noto Sans SC 大字、等宽微标签、细网格、扫描线、Canvas 生成信号场。旧两版规范只保留作历史记录。
+
+---
+
+## 第 13 轮：全页信号观测日志（2026-12-23）
+
+用户：「整个页面往下划也该是贯彻这个的粒子……动效也不够新颖不够好看，并且可以适当的留白。」
+
+- 全页固定 `data-ambient` Canvas：整屏低密度粒子尘埃，随滚动速度加速，鼠标靠近会扰动。
+- 章节标题改为 100–240px 的荧光描边幽灵编号 + 大留白；`chapter--tools` 从实心蓝块改成径向蓝色信号辉光。
+- 作品/试玩/关于全部去卡片化：细线分场、半透明底、超大编号 watermark（`counter(fieldnote)`）、`padding` 提到 130–220px。
+- 新滚动动效：标题字距从散到紧 + blur-in，幽灵编号从左侧滑入；原有 reveal/parallax 保留。
+- 无横向溢出：320–2485 全宽通过；45/45 reveal 全部触发。
 
 ---
 

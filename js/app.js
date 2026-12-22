@@ -210,6 +210,73 @@
     if (!reduce) raf = requestAnimationFrame(loop);
   }
 
+  /* ================================================================ 全页环境粒子 */
+
+  function initAmbientField() {
+    const canvas = $("[data-ambient]");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = 0, H = 0, dpr = 1, dots = [], raf = 0;
+    let lastY = window.scrollY || 0, speed = 0;
+    let pm = { x: -9999, y: -9999 };
+
+    function seed() {
+      const n = Math.min(420, Math.max(120, Math.round(W * H / 5200)));
+      dots = Array.from({ length: n }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        sp: .18 + Math.random() * .52,
+        len: 2 + Math.random() * 9,
+        w: .55 + Math.random() * 1.25,
+        a: .11 + Math.random() * .28,
+        g: Math.random() * Math.PI * 2,
+        rgb: Math.random() < .56 ? "217,255,43" : "43,69,255",
+      }));
+    }
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+    }
+
+    function frame(now) {
+      const t = now * .0001;
+      const sy = window.scrollY || 0;
+      speed += (Math.abs(sy - lastY) - speed) * .08;
+      lastY = sy;
+      ctx.clearRect(0, 0, W, H);
+      for (const d of dots) {
+        let a = Math.sin((d.x / W) * 6 + t * .5 + d.g) * 1.2 + Math.cos((d.y / H) * 5 - t * .3) * .9;
+        const qx = d.x - pm.x, qy = d.y - pm.y;
+        const qd = Math.sqrt(qx * qx + qy * qy);
+        if (qd < 170 && qd > 1) a += Math.atan2(qy, qx) * (1 - qd / 170) * .9;
+        const v = d.sp * (1 + Math.min(speed * .02, 2));
+        const nx = ((d.x + Math.cos(a) * v) % W + W) % W;
+        const ny = ((d.y + Math.sin(a) * v) % H + H) % H;
+        ctx.strokeStyle = "rgba(" + d.rgb + "," + d.a + ")";
+        ctx.lineWidth = d.w;
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x - Math.cos(a) * d.len, d.y - Math.sin(a) * d.len);
+        ctx.stroke();
+        d.x = nx; d.y = ny;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener("resize", () => { cancelAnimationFrame(raf); resize(); if (!reduce) raf = requestAnimationFrame(frame); });
+    window.addEventListener("pointermove", (e) => { pm.x = e.clientX; pm.y = e.clientY; });
+    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+
   /* ================================================================ 首屏舞台 */
 
   const stage = $("[data-stage]");
@@ -699,6 +766,7 @@
   /* ================================================================ 初始化 */
 
   initScrollMotion();
+  initAmbientField();
   initSignalField();
   renderStage(currentProject);
 
