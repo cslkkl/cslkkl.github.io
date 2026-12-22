@@ -6,7 +6,7 @@
 <title>KKLCSL · 把想法，运行起来。</title>
 <meta name="description" content="KKLCSL 的作品现场：可以直接开一把的浏览器游戏，在线可跑的代码安魂曲，以及 Imagora、声之年轮、网页标注与 CPA 切换器。">
 <link rel="canonical" href="https://toolboxonline.online/">
-<meta name="theme-color" content="#1646ff">
+<meta name="theme-color" content="#06080a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolboxonline.online/">
@@ -19,6 +19,7 @@
 </head>
 <body id="top">
 <a class="skip-link" href="#work">跳到主要内容</a>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
 
 <header class="site-header">
   <div class="site-header__in">
@@ -36,41 +37,92 @@
 
 <main>
 
-  <!-- ================= 首屏 ================= -->
+  <!-- ================= 首屏：CHROMATIC SIGNAL LAB ================= -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__copy">
-      <p class="hero__kicker">KKLCSL / PLAYGROUND 2026</p>
+    <canvas class="signal-field" data-signal aria-hidden="true"></canvas>
+    <div class="hero__inner">
+      <div class="hero__topline">
+        <span>KKLCSL / CHROMATIC SIGNAL LAB</span>
+        <span>13 PROJECTS / 04 LIVE</span>
+        <span class="signal-live"><i aria-hidden="true"></i> SIGNAL ONLINE</span>
+      </div>
+
       <h1 id="hero-title">把想法，<br>运行起来。</h1>
-      <p class="hero__lede">一个持续实验的个人作品集，<br>也是一座开放的数字工坊。</p>
-      <div class="hero__links">
-        <a class="arrow-link" href="#work">查看全部作品 <span aria-hidden="true">↘</span></a>
-        <a class="arrow-link" href="#about">关于我 <span aria-hidden="true">↘</span></a>
+
+      <div class="hero__lower">
+        <div class="hero__intro">
+          <p class="hero__kicker">EXPERIMENTS IN CODE / IMAGE / SOUND</p>
+          <p class="hero__lede">一个持续实验的个人作品集，<br>也是一座开放的数字工坊。</p>
+          <ul class="hero__tags" aria-label="关注方向">
+            <li>GENERATIVE ART</li>
+            <li>VISUALIZATION</li>
+            <li>INTERACTION</li>
+            <li>EXPERIMENTAL MEDIA</li>
+          </ul>
+          <div class="hero__links">
+            <a class="arrow-link" href="#work">查看全部作品 <span aria-hidden="true">↓</span></a>
+            <a class="arrow-link" href="#about">关于我 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <p class="hero__hint" aria-hidden="true"><span>MOVE POINTER TO DISTURB THE FIELD</span><span data-signal-time>00:00:00</span></p>
       </div>
     </div>
+  </section>
 
-    <div class="hero__deck">
-      <div class="tabs" role="group" aria-label="切换首屏项目">
-        <button type="button" aria-pressed="true" data-k="imagora">IMAGORA</button>
-        <button type="button" aria-pressed="false" data-k="rings">声之年轮</button>
-        <button type="button" aria-pressed="false" data-k="annotator">网页标注</button>
-        <button type="button" aria-pressed="false" data-k="cpa">CPA 切换器</button>
+  <!-- ================= 卷首信号索引 ================= -->
+  <nav class="signal-index" aria-label="作品快速索引">
+    <div class="signal-index__bar">
+      <span class="signal-index__label">PROJECT INDEX <b>09</b></span>
+      <a class="signal-index__all" href="#work">ALL WORKS <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="signal-index__track">
+      <a class="signal-card" href="#w-imagora"><span class="signal-card__thumb"><img src="assets/imagora-main.png" alt="" loading="lazy" decoding="async"></span><span class="signal-card__cap"><b>01</b><span>IMAGORA</span></span></a>
+      <a class="signal-card" href="#w-rings"><span class="signal-card__thumb signal-card__thumb--rings" aria-hidden="true"></span><span class="signal-card__cap"><b>02</b><span>声之年轮</span></span></a>
+      <a class="signal-card" href="#w-annotator"><span class="signal-card__thumb"><img src="assets/annotator.png" alt="" loading="lazy" decoding="async"></span><span class="signal-card__cap"><b>03</b><span>网页标注</span></span></a>
+      <a class="signal-card" href="#w-cpa"><span class="signal-card__thumb"><img src="assets/cpa.png" alt="" loading="lazy" decoding="async"></span><span class="signal-card__cap"><b>04</b><span>CPA 切换器</span></span></a>
+      <a class="signal-card" href="#w-switchboard"><span class="signal-card__thumb"><img src="assets/switchboard.png" alt="" loading="lazy" decoding="async"></span><span class="signal-card__cap"><b>05</b><span>模型接线板</span></span></a>
+      <a class="signal-card" href="#w-desk"><span class="signal-card__thumb"><img src="assets/imagora-desk.jpg" alt="" loading="lazy" decoding="async"></span><span class="signal-card__cap"><b>06</b><span>IMAGORA DESK</span></span></a>
+      <a class="signal-card" href="#w-requiem"><span class="signal-card__thumb"><img src="assets/requiem.jpg" alt="" loading="lazy" decoding="async"></span><span class="signal-card__cap"><b>07</b><span>代码安魂曲</span></span></a>
+      <a class="signal-card" href="#w-sirocco"><span class="signal-card__thumb"><img src="assets/sirocco.jpg" alt="" loading="lazy" decoding="async"></span><span class="signal-card__cap"><b>08</b><span>SIROCCO 沙脊</span></span></a>
+      <a class="signal-card" href="#w-zongmu"><span class="signal-card__thumb"><img src="assets/zongmu.jpg" alt="" loading="lazy" decoding="async"></span><span class="signal-card__cap"><b>09</b><span>双刃战士</span></span></a>
+    </div>
+  </nav>
+
+  <!-- ================= 实时演示台 ================= -->
+  <section class="console" aria-labelledby="console-title">
+    <div class="console__head">
+      <span class="console__label">LIVE FEED / 04 CHANNELS</span>
+      <h2 id="console-title">现在就在跑。</h2>
+      <p>不用装。点一下，真的切换。</p>
+    </div>
+    <div class="console__body">
+      <div class="console__nav">
+        <div class="tabs" role="group" aria-label="切换首屏项目">
+          <button type="button" aria-pressed="true" data-k="imagora">IMAGORA</button>
+          <button type="button" aria-pressed="false" data-k="rings">声之年轮</button>
+          <button type="button" aria-pressed="false" data-k="annotator">网页标注</button>
+          <button type="button" aria-pressed="false" data-k="cpa">CPA 切换器</button>
+        </div>
+        <p class="console__tip">点击标签，切换一份正在运行的真实界面。<br>按 Esc 关闭图片。</p>
       </div>
       <div class="stage" data-stage aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- ================= 卷首索引 ================= -->
-  <nav class="toc" aria-label="作品快速索引">
-    <a href="#w-imagora"><b>01</b><span>IMAGORA</span></a>
-    <a href="#w-rings"><b>02</b><span>声之年轮</span></a>
-    <a href="#w-annotator"><b>03</b><span>网页标注</span></a>
-    <a href="#w-cpa"><b>04</b><span>CPA 切换器</span></a>
-    <a href="#w-switchboard"><b>05</b><span>模型接线板</span></a>
-    <a href="#w-desk"><b>06</b><span>IMAGORA DESK</span></a>
-    <a href="#w-requiem"><b>07</b><span>代码安魂曲</span></a>
-    <a href="#w-sirocco"><b>08</b><span>SIROCCO 沙脊</span></a>
-    <a href="#w-zongmu"><b>09</b><span>双刃战士</span></a>
-  </nav>
+  <!-- ================= 全屏滚动宣言 ================= -->
+  <section class="manifesto" data-manifesto-section aria-label="工作方法">
+    <div class="manifesto__sticky">
+      <div class="manifesto__top">
+        <span class="manifesto__label">A WORKING PRINCIPLE</span>
+        <span class="manifesto__count"><b data-manifesto-count>00</b> / 04</span>
+      </div>
+      <p class="manifesto__text" data-manifesto>
+        <span>先遇到</span><span>一个麻烦，</span><br><span>再给它</span><span>做一个工具。</span>
+      </p>
+      <p class="manifesto__note">把每个想法，推到能运行的地方。</p>
+      <i class="manifesto__line" aria-hidden="true"></i>
+    </div>
+  </section>
 
   <!-- ================= 01 作品 ================= -->
   <section class="chapter chapter--work" id="work" aria-labelledby="work-title">

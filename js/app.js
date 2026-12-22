@@ -9,6 +9,135 @@
 
   let RINGS = [];
 
+  /* ================================================================ CHROMATIC SIGNAL FIELD */
+
+  function initSignalField() {
+    const canvas = $("[data-signal]");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const colors = [
+      [217, 255, 43], [217, 255, 43], [217, 255, 43],
+      [43, 69, 255], [43, 69, 255],
+    ];
+    let W = 0, H = 0, dpr = 1, particles = [], raf = 0;
+    let pointer = { x: -9999, y: -9999, hp: 0 };
+    let started = performance.now();
+    const clock = $("[data-signal-time]");
+
+    function fieldAngle(x, y, t) {
+      const cx = W * .63, cy = H * .49;
+      const dx = x - cx, dy = y - cy;
+      const r = Math.sqrt(dx * dx + dy * dy) || 1;
+      let a = Math.atan2(dy, dx) + Math.PI / 2;
+      a += Math.sin(r / 52 - t * .00055) * 1.08;
+      a += Math.sin((x + y * .45) / 280 + t * .00022) * .34;
+      if (pointer.hp > 0) {
+        const px = pointer.x - x, py = pointer.y - y;
+        const pd = Math.sqrt(px * px + py * py);
+        if (pd < 130 && pd > 1) a += Math.atan2(py, px) * (1 - pd / 130) * 1.8;
+      }
+      return a;
+    }
+
+    function makeParticle() {
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      return {
+        x: W * (.18 + Math.random() * .82),
+        y: H * Math.random(),
+        v: .55 + Math.random() * 1.5,
+        life: 160 + Math.random() * 360,
+        age: Math.random() * 200,
+        w: .55 + Math.random() * 1.1,
+        a: .26 + Math.random() * .55,
+        rgb: c.join(","),
+      };
+    }
+
+    function seedField() {
+      const count = Math.min(900, Math.max(260, Math.round(W * H / 1250)));
+      particles = Array.from({ length: count }, makeParticle);
+    }
+
+    function advance(t, paint) {
+      if (paint) {
+        ctx.fillStyle = "rgba(6, 8, 10, .065)";
+        ctx.fillRect(0, 0, W, H);
+      }
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const a = fieldAngle(p.x, p.y, t);
+        const nx = p.x + Math.cos(a) * p.v;
+        const ny = p.y + Math.sin(a) * p.v;
+        if (paint) {
+          ctx.strokeStyle = "rgba(" + p.rgb + "," + p.a + ")";
+          ctx.lineWidth = p.w;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(nx, ny);
+          ctx.stroke();
+        }
+        p.x = nx; p.y = ny; p.age++;
+        if (p.age > p.life || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) {
+          particles[i] = makeParticle();
+          particles[i].x = W * (.28 + Math.random() * .72);
+          particles[i].y = H * Math.random();
+        }
+      }
+      if (pointer.hp > 0) pointer.hp--;
+    }
+
+    function drawStatic() {
+      ctx.fillStyle = "#06080a";
+      ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 110; i++) advance(0, true);
+    }
+
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(1, r.width);
+      H = Math.max(1, r.height);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedField();
+      ctx.fillStyle = "#06080a";
+      ctx.fillRect(0, 0, W, H);
+      if (reduce) drawStatic();
+    }
+
+    function loop(now) {
+      if (reduce) return;
+      advance(now - started, true);
+      if (clock) {
+        const s = Math.floor((now - started) / 1000);
+        clock.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(v => String(v).padStart(2, "0")).join(":");
+      }
+      raf = requestAnimationFrame(loop);
+    }
+
+    resize();
+    const hero = canvas.closest(".hero");
+    if (hero) {
+      hero.addEventListener("pointermove", (e) => {
+        const r = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - r.left;
+        pointer.y = e.clientY - r.top;
+        pointer.hp = 22;
+      });
+      hero.addEventListener("pointerleave", () => { pointer.hp = 0; });
+    }
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(raf);
+      resize();
+      if (!reduce) raf = requestAnimationFrame(loop);
+    });
+    if (!reduce) raf = requestAnimationFrame(loop);
+  }
+
   /* ================================================================ 首屏舞台 */
 
   const stage = $("[data-stage]");
@@ -407,8 +536,96 @@
   $$("[data-zoom]").forEach(bindZoom);
   lightbox?.querySelectorAll("[data-lightbox-close]").forEach((el) => el.addEventListener("click", closeLightbox));
 
+  /* ================================================================ 滚动动效 */
+
+  function initScrollMotion() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+
+    const docEl = document.documentElement;
+    const progress = $(".scroll-progress i");
+    const hero = $(".hero");
+    const heroInner = $(".hero__inner");
+    const manifesto = $("[data-manifesto-section]");
+    const words = $$("[data-manifesto] span");
+    const wordCount = $("[data-manifesto-count]");
+
+    docEl.classList.add("has-motion");
+
+    // 元素进入视口时逐级显现：标题从侧面进，卡片从下方进，数据块轻微放大
+    const revealNodes = $$(
+      ".chapter-head, .console__head, .console__body, .feature__copy, .piece, .facts > div, .game, .row, .about__no, .about h2, .about__body, .signal-card"
+    );
+    revealNodes.forEach((el, i) => {
+      el.setAttribute("data-reveal", i % 3 === 0 ? "left" : i % 3 === 1 ? "right" : "zoom");
+      el.style.setProperty("--reveal-delay", `${Math.min((i % 6) * 55, 300)}ms`);
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    revealNodes.forEach((el) => io.observe(el));
+
+    // 图片层滚动视差（轻量：只动 transform）
+    const parallax = $$(".feature__media, .game__shot, .piece .shot");
+    parallax.forEach((el) => el.setAttribute("data-parallax", ""));
+
+    let queued = false;
+    function update() {
+      queued = false;
+      const sy = window.scrollY || window.pageYOffset;
+      const max = docEl.scrollHeight - window.innerHeight;
+      if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, sy / max) : 0})`;
+
+      if (hero && heroInner) {
+        const q = Math.max(0, Math.min(1, sy / Math.max(1, hero.offsetHeight)));
+        heroInner.style.transform = `translate3d(0, ${(q * 64).toFixed(1)}px, 0)`;
+        heroInner.style.opacity = String(Math.max(0, 1 - q * .9));
+      }
+
+      if (manifesto) {
+        const span = Math.max(1, manifesto.offsetHeight - window.innerHeight);
+        const q = Math.max(0, Math.min(1, -manifesto.getBoundingClientRect().top / span));
+        manifesto.style.setProperty("--p", q.toFixed(3));
+        const lit = Math.max(0, Math.min(words.length, Math.floor(q * (words.length + 1.5) - .2)));
+        words.forEach((w, i) => w.classList.toggle("is-on", i < lit));
+        if (wordCount) wordCount.textContent = String(lit).padStart(2, "0");
+      }
+
+      const vh = window.innerHeight;
+      revealNodes.forEach((el) => {
+        if (el.classList.contains("is-in")) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * .93 && r.bottom > 0) el.classList.add("is-in");
+      });
+      parallax.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const offset = (r.top + r.height / 2 - vh / 2) / vh;
+        el.style.transform = `translate3d(0, ${(Math.max(-1, Math.min(1, offset)) * -22).toFixed(1)}px, 0)`;
+      });
+    }
+
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   /* ================================================================ 初始化 */
 
+  initScrollMotion();
+  initSignalField();
   renderStage(currentProject);
 
   fetch("data/year-rings.json")

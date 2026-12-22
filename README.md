@@ -1,8 +1,27 @@
-# KKLCSL Playground — 实验工坊的现场索引（第 10 轮：全站重新设计）
+# KKLCSL Playground — CHROMATIC SIGNAL LAB（第 11 轮：生成艺术现场 + 全屏滚动动效）
 
 本地预览：在仓库根目录跑 `python -m http.server 8899`，打开 <http://127.0.0.1:8899/>
 
-第 10 轮起使用「实验工坊的现场索引」：纸白 `#f6f4ec`、墨黑 `#0b0c0d`、钴蓝 `#1646ff`、柠檬黄 `#eaff00`；Noto Sans SC 900 大字、粗黑横线、硬边直角、方格对位。旧 neumorphism 规范只保留作第 9 轮以前的历史记录。
+第 11 轮起使用「CHROMATIC SIGNAL LAB」：深黑 `#06080a`、主文字 `#f0f2ec`、荧光绿 `#d9ff2b`、钴蓝 `#2b45ff`、次要文字 `#8f98a5`。超轻 Noto Sans SC 大字、等宽微标签、细网格、扫描线、Canvas 生成信号场。旧两版规范只保留作历史记录。
+
+---
+
+## 第 11 轮：CHROMATIC SIGNAL LAB（2026-12-22）
+
+用户评价第 10 轮「太简单了，不够有技术」，在 7 个概念方向里选中 C：「还是C吧」；随后追加：
+「能不能来点动效啊，全方面的全屏的动效，滑动就会有的高端动效」。
+
+| 范围 | 处理 |
+| --- | --- |
+| `index.html` | 首屏重写为 Signal Lab：Canvas 信号场 + 通栏巨字；新增 9 格信号索引、LIVE FEED 四态演示台、全屏滚动宣言、滚动进度条。其余章节文案与锚点保留 |
+| `css/site.css` | 全文重写为暗色信号系统；新增滚动显现 `[data-reveal]`、滚动进度、视差、manifesto 逐词点亮、sticky 章节标题 |
+| `js/app.js` | 新增 Canvas2D 粒子流场（鼠标扰动 / resize / reduced-motion 静态帧）、滚动进度与 reveal IntersectionObserver、manifesto 滚轮 scrub、图片视差；旧交互全部保留 |
+| `portfolio/css/site.css` | 全文重写为同方向暗色系统，并加 CSS-only `animation-timeline: view()/scroll()` 滚动动效 |
+| `404.html` / `favicon.svg` | 同方向更新 |
+
+关键测试（1440）：首屏 hero 696px，h1 144.7px 单行；滚动全程 44/44 reveal 生效；
+scrollWidth − clientWidth = −15（无横向溢出）；390/320 同样无溢出。`prefers-reduced-motion` 下全部静止且内容可见。
+宽屏 `--max: 100vw`，2485 屏铺满（2470/2485）。
 
 ---
 
